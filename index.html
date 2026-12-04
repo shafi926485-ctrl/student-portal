@@ -62,6 +62,20 @@ section {
   border-radius: 12px;
   box-shadow: 0 2px 8px #0001;
 }
+input {
+  padding: 12px;
+  width: min(85%, 300px);
+  margin: 5px;
+}
+button {
+  background: #123b78;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  margin: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
 footer {
   background: #123b78;
   color: white;
@@ -82,6 +96,7 @@ footer {
 <a href="#home">Home</a>
 <a href="#courses">Courses</a>
 <a href="#about">About</a>
+<a href="#student-login">Login</a>
 </nav>
 
 <div class="hero" id="home">
@@ -132,19 +147,48 @@ footer {
 <p>A platform for online learning and education.</p>
 </section>
 
+<section id="student-login">
+<h2>Student Registration & Login</h2>
+
+<input id="studentName" type="text" placeholder="Full Name">
+<br><br>
+
+<input id="studentEmail" type="email" placeholder="Email Address">
+<br><br>
+
+<input id="studentPassword" type="password" placeholder="Password">
+<br><br>
+
+<button type="button" onclick="registerStudent()">Register</button>
+<button type="button" onclick="loginStudent()">Login</button>
+
+<p id="loginMessage" aria-live="polite"></p>
+</section>
+
+<section id="adminPanel" hidden>
+<h2>Admin Panel</h2>
+<p>Manage student registrations here.</p>
+</section>
+
 <footer>
 <p>Student Portal © 2026</p>
 <p>Learn • Study • Achieve</p>
 </footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+// Firebase imports
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-import {
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
   getFirestore,
   doc,
   setDoc,
@@ -152,8 +196,10 @@ import {
   collection,
   getDocs,
   updateDoc
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
+// Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyD1AhLiAay63IUmERDQ_otL0mTsskUHfM4",
   authDomain: "student-portal-system-f7b49.firebaseapp.com",
@@ -166,60 +212,50 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+// Your Firebase admin UID
+const ADMIN_UID = "UOvV4qV5DnQrQrB3j9ONsP0bfY02";
+
+// Student registration
 async function registerStudent() {
-  const name = document.getElementById("studentName").value;
-  const email = document.getElementById("studentEmail").value;
+  const name = document.getElementById("studentName").value.trim();
+  const email = document.getElementById("studentEmail").value.trim();
   const password = document.getElementById("studentPassword").value;
   const message = document.getElementById("loginMessage");
 
+  if (!name || !email || !password) {
+    message.textContent = "Please fill in all fields.";
+    return;
+  }
+
   try {
-    const result = await createUserWithEmailAndPassword(auth, email, password);
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
     await setDoc(doc(db, "users", result.user.uid), {
       name: name,
       email: email,
       role: "student",
       approved: false
     });
-    message.textContent = "Registration successful. Wait for admin approval.";
+
+    message.textContent =
+      "Registration successful. Wait for admin approval.";
+
   } catch (error) {
     message.textContent = error.message;
   }
 }
 
-async function loginStudent() {
-  const email = document.getElementById("studentEmail").value;
-  const password = document.getElementById("studentPassword").value;
-  const message = document.getElementById("loginMessage");
-
-  try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
-    if (result.user.uid === 'UOvV4qV5DnQrQrB3j9ONsP0bfY02') {
-  message.textContent = "Admin login successful.";
-  await showAdminPanel();
-  return;
-}
-    const userDoc = await getDoc(doc(db, "users", result.user.uid));
-
-    if (userDoc.exists() && userDoc.data().approved === true) {
-      message.textContent = "Login successful!";
-    } else {
-      message.textContent = "Your account is waiting for admin approval.";
-    }
-  } catch (error) {
-    message.textContent = error.message;
-  }
-}
-window.registerStudent = registerStudent;
-window.loginStudent = loginStudent;
-  async function showAdminPanel() {
+// Admin approval panel
+async function showAdminPanel() {
   if (!auth.currentUser ||
-      auth.currentUser.uid !== 'UOvV4qV5DnQrQrB3j9ONsP0bfY02') {
+      auth.currentUser.uid !== ADMIN_UID) {
     return;
   }
 
   const panel = document.getElementById("adminPanel");
-  if (!panel) return;
-
   panel.hidden = false;
   panel.replaceChildren();
 
@@ -227,54 +263,110 @@ window.loginStudent = loginStudent;
   heading.textContent = "Pending Student Approvals";
   panel.appendChild(heading);
 
-  const snapshot = await getDocs(collection(db, "users"));
+  try {
+    const snapshot = await getDocs(collection(db, "users"));
+    let pendingCount = 0;
 
-  snapshot.forEach((studentDoc) => {
-    const student = studentDoc.data();
+    snapshot.forEach((studentDoc) => {
+      const student = studentDoc.data();
 
-    if (student.role === "student" && student.approved === false) {
-      const item = document.createElement("p");
-      item.textContent = student.name + " — " + student.email + " ";
+      if (student.role === "student" &&
+          student.approved === false) {
 
-      const button = document.createElement("button");
-      button.textContent = "Approve";
+        pendingCount++;
 
-      button.onclick = async () => {
-        await updateDoc(doc(db, "users", studentDoc.id), {
-          approved: true
-        });
-        item.textContent = student.name + " — Approved";
-      };
+        const item = document.createElement("p");
+        item.textContent =
+          student.name + " — " + student.email + " ";
 
-      item.appendChild(button);
-      panel.appendChild(item);
+        const button = document.createElement("button");
+        button.textContent = "Approve";
+
+        button.onclick = async () => {
+          button.disabled = true;
+
+          try {
+            await updateDoc(doc(db, "users", studentDoc.id), {
+              approved: true
+            });
+
+            item.textContent = student.name + " — Approved";
+
+          } catch (error) {
+            button.disabled = false;
+            alert(error.message);
+          }
+        };
+
+        item.appendChild(button);
+        panel.appendChild(item);
+      }
+    });
+
+    if (pendingCount === 0) {
+      const emptyMessage = document.createElement("p");
+      emptyMessage.textContent = "No pending student approvals.";
+      panel.appendChild(emptyMessage);
     }
-  });
+
+  } catch (error) {
+    const errorMessage = document.createElement("p");
+    errorMessage.textContent = "Could not load students: " + error.message;
+    panel.appendChild(errorMessage);
+  }
 }
 
+// Student and admin login
+async function loginStudent() {
+  const email = document.getElementById("studentEmail").value.trim();
+  const password = document.getElementById("studentPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    // Admin login
+    if (result.user.uid === ADMIN_UID) {
+      message.textContent = "Admin login successful.";
+      await showAdminPanel();
+      return;
+    }
+
+    // Student login
+    const userDoc = await getDoc(
+      doc(db, "users", result.user.uid)
+    );
+
+    if (userDoc.exists() &&
+        userDoc.data().approved === true) {
+
+      message.textContent = "Login successful!";
+
+    } else {
+      message.textContent =
+        "Your account is waiting for admin approval.";
+    }
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+// Make functions available to HTML buttons
+window.registerStudent = registerStudent;
+window.loginStudent = loginStudent;
 window.showAdminPanel = showAdminPanel;
-  console.log("Firebase connected!");
+
+console.log("Firebase connected!");
+
 </script>
-<section id="student-login">
-  <h2>Student Registration & Login</h2>
 
-  <input id="studentName" type="text" placeholder="Full Name">
-  <br><br>
-
-  <input id="studentEmail" type="email" placeholder="Email Address">
-  <br><br>
-
-  <input id="studentPassword" type="password" placeholder="Password">
-  <br><br>
-
-  <button onclick="registerStudent()">Register</button>
-  <button onclick="loginStudent()">Login</button>
-
-  <p id="loginMessage"></p>
-</section>
 </body>
-<section id="adminPanel" hidden>
-  <h2>Admin Panel</h2>
-  <p>Manage student registrations here.</p>
-</section>
 </html>
