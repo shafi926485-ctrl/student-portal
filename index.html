@@ -130,17 +130,13 @@ button,.btn{display:inline-block;background:#123b78;color:white;padding:12px 18p
 
 <h2 id="yearHeading"></h2>
 
-<!-- Year 1 PDF Study Materials -->
 <div class="card" id="year1Materials" hidden>
 <h2>Study Materials</h2>
 <p>PhD in Islamic Studies – Tafseer | Year 1</p>
 <p>Access your Year 1 course materials below.</p>
-<a
-class="btn"
+<a class="btn"
 href="https://shafi926485-ctrl.github.io/student-portal/PhD_Tafseer_Year_1_Course_Materials.pdf"
-target="_blank"
-rel="noopener"
->
+target="_blank" rel="noopener">
 Download Year 1 Tafseer PDF
 </a>
 </div>
@@ -179,7 +175,7 @@ getDocs,updateDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyD1AhLiAay63IUmERDQ_otL0mTsskUH4M",
+apiKey:"AIzaSyD1AhLiAay63IUmERDQ_otL0mTsskUHfM4",
 authDomain:"student-portal-system-f7b49.firebaseapp.com",
 projectId:"student-portal-system-f7b49",
 storageBucket:"student-portal-system-f7b49.firebasestorage.app",
@@ -361,8 +357,6 @@ $("welcomeStudent").textContent="Welcome, "+student.name;
 $("studentYear").textContent="Your assigned academic year: Year "+student.year;
 $("yearHeading").textContent="Your Academic Information — Year "+student.year;
 $("studentAttendance").textContent=student.attendance||"No attendance record yet.";
-
-// Show the PDF only to students assigned to Year 1.
 $("year1Materials").hidden=(student.year!=="1");
 
 const academic=await getDoc(doc(db,"academicYears",student.year));
