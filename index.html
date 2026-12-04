@@ -139,8 +139,19 @@ footer {
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD1AhLiAay63IUmERDQ_otL0mTsskUHfM4",
@@ -192,7 +203,9 @@ async function loginStudent() {
     message.textContent = error.message;
   }
 }
-console.log("Firebase connected!");
+window.registerStudent = registerStudent;
+window.loginStudent = loginStudent;
+  console.log("Firebase connected!");
 </script>
 <section id="student-login">
   <h2>Student Registration & Login</h2>
