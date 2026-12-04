@@ -144,13 +144,14 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-import {
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-import {
   getFirestore,
   doc,
   setDoc,
-  getDoc
+  getDoc,
+  collection,
+  getDocs,
+  updateDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -192,6 +193,11 @@ async function loginStudent() {
 
   try {
     const result = await signInWithEmailAndPassword(auth, email, password);
+    if (result.user.uid === 'UOvV4qV5DnQrQrB3j9ONsP0bfY02') {
+  message.textContent = "Admin login successful.";
+  await showAdminPanel();
+  return;
+}
     const userDoc = await getDoc(doc(db, "users", result.user.uid));
 
     if (userDoc.exists() && userDoc.data().approved === true) {
@@ -205,6 +211,48 @@ async function loginStudent() {
 }
 window.registerStudent = registerStudent;
 window.loginStudent = loginStudent;
+  async function showAdminPanel() {
+  if (!auth.currentUser ||
+      auth.currentUser.uid !== 'UOvV4qV5DnQrQrB3j9ONsP0bfY02') {
+    return;
+  }
+
+  const panel = document.getElementById("adminPanel");
+  if (!panel) return;
+
+  panel.hidden = false;
+  panel.replaceChildren();
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Pending Student Approvals";
+  panel.appendChild(heading);
+
+  const snapshot = await getDocs(collection(db, "users"));
+
+  snapshot.forEach((studentDoc) => {
+    const student = studentDoc.data();
+
+    if (student.role === "student" && student.approved === false) {
+      const item = document.createElement("p");
+      item.textContent = student.name + " — " + student.email + " ";
+
+      const button = document.createElement("button");
+      button.textContent = "Approve";
+
+      button.onclick = async () => {
+        await updateDoc(doc(db, "users", studentDoc.id), {
+          approved: true
+        });
+        item.textContent = student.name + " — Approved";
+      };
+
+      item.appendChild(button);
+      panel.appendChild(item);
+    }
+  });
+}
+
+window.showAdminPanel = showAdminPanel;
   console.log("Firebase connected!");
 </script>
 <section id="student-login">
@@ -225,4 +273,8 @@ window.loginStudent = loginStudent;
   <p id="loginMessage"></p>
 </section>
 </body>
+<section id="adminPanel" hidden>
+  <h2>Admin Panel</h2>
+  <p>Manage student registrations here.</p>
+</section>
 </html>
