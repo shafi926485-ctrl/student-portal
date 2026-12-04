@@ -5,664 +5,397 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Student Portal</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5fb;
-  color: #17345f;
-}
-
-header {
-  background: #123b78;
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-}
-
-nav {
-  background: white;
-  padding: 15px;
-  text-align: center;
-}
-
-nav a {
-  color: #123b78;
-  margin: 8px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.hero {
-  text-align: center;
-  padding: 45px 15px;
-  background: #dce9ff;
-}
-
-section {
-  padding: 25px 15px;
-  text-align: center;
-}
-
-.container {
-  max-width: 950px;
-  margin: auto;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  margin: 12px auto;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #0001;
-}
-
-input, select {
-  display: block;
-  width: min(90%, 340px);
-  padding: 12px;
-  margin: 10px auto;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 15px;
-}
-
-button, .btn {
-  display: inline-block;
-  background: #123b78;
-  color: white;
-  padding: 12px 20px;
-  margin: 6px;
-  border: 0;
-  border-radius: 7px;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.message {
-  font-weight: bold;
-  overflow-wrap: anywhere;
-}
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 15px;
-}
-
-.small {
-  color: #64748b;
-  font-size: 14px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-footer {
-  background: #123b78;
-  color: white;
-  text-align: center;
-  padding: 20px;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#17345f}
+header,footer{background:#123b78;color:white;text-align:center;padding:22px}
+nav{background:white;padding:15px;text-align:center}
+nav a{margin:8px;color:#123b78;text-decoration:none;font-weight:bold}
+section{padding:24px 15px;text-align:center}
+.hero{background:#dce9ff;padding:35px}
+.container{max-width:950px;margin:auto}
+.card{background:white;padding:20px;margin:12px auto;border-radius:12px;box-shadow:0 2px 8px #0001}
+input,select,textarea{display:block;width:min(95%,500px);padding:12px;margin:10px auto;border:1px solid #cbd5e1;border-radius:6px;font-size:15px}
+textarea{min-height:100px;font-family:Arial}
+button,.btn{display:inline-block;background:#123b78;color:white;padding:12px 18px;margin:6px;border:0;border-radius:7px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.item{text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
+.small{color:#64748b;font-size:14px}
+.message{font-weight:bold;overflow-wrap:anywhere}
+[hidden]{display:none!important}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>STUDENT PORTAL</h1>
-  <p>Your Online Learning Platform</p>
+<h1>STUDENT PORTAL</h1>
+<p>Your Online Learning Platform</p>
 </header>
 
 <nav>
-  <a href="#home">Home</a>
-  <a href="#program">Program</a>
-  <a href="#about">About</a>
-  <a href="#account">Login</a>
+<a href="#home">Home</a>
+<a href="#program">Program</a>
+<a href="#account">Login</a>
 </nav>
 
 <div class="hero" id="home">
-  <h2>Welcome to Student Portal</h2>
-  <p>Learn, grow and achieve your academic goals.</p>
-  <a class="btn" href="#program">Explore Program</a>
+<h2>Welcome to Student Portal</h2>
+<p>Learn, grow and achieve your academic goals.</p>
+<a class="btn" href="#program">Explore Program</a>
 </div>
 
 <section id="program">
-  <div class="container">
-    <h2>Our Academic Program</h2>
-
-    <div class="card">
-      <h3>PhD in Islamic Studies – Tafseer</h3>
-      <p>Program duration: 3 years</p>
-      <p>Study of Quranic interpretation and academic research.</p>
-      <p class="small">
-        This is a demonstration learning portal.
-        Official academic information is not yet supplied.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <h2>About Student Portal</h2>
-  <p>
-    A learning platform for student registration,
-    academic administration and course information.
-  </p>
-  <p class="small">
-    This website is an independent demonstration portal,
-    not a claim of university accreditation.
-  </p>
+<div class="container">
+<h2>Academic Program</h2>
+<div class="card">
+<h3>PhD in Islamic Studies – Tafseer</h3>
+<p>Program duration: 3 years</p>
+<p class="small">Independent demonstration learning portal. Official academic information must be verified.</p>
+</div>
+</div>
 </section>
 
 <section id="account">
-  <div class="container">
-    <h2>Student Registration</h2>
+<div class="container">
+<h2>Student Registration</h2>
+<div class="card">
+<input id="studentName" placeholder="Full Name">
+<input id="studentEmail" type="email" placeholder="Email Address">
+<input id="studentPassword" type="password" placeholder="Create Password">
+<select id="studentCourse">
+<option value="phd-tafseer">PhD in Islamic Studies – Tafseer</option>
+</select>
+<button onclick="registerStudent()">Register</button>
+</div>
 
-    <div class="card">
-      <input id="studentName" type="text"
-        placeholder="Full Name" autocomplete="name">
-
-      <input id="studentEmail" type="email"
-        placeholder="Email Address" autocomplete="email">
-
-      <input id="studentPassword" type="password"
-        placeholder="Create Password"
-        autocomplete="new-password">
-
-      <label for="studentCourse">Select Your Program</label>
-
-      <select id="studentCourse">
-        <option value="phd-tafseer">
-          PhD in Islamic Studies – Tafseer (3 Years)
-        </option>
-      </select>
-
-      <button type="button" onclick="registerStudent()">
-        Register
-      </button>
-    </div>
-
-    <h2>Student / Admin Login</h2>
-
-    <div class="card">
-      <input id="loginEmail" type="email"
-        placeholder="Email Address" autocomplete="username">
-
-      <input id="loginPassword" type="password"
-        placeholder="Password" autocomplete="current-password">
-
-      <button type="button" onclick="loginStudent()">
-        Login
-      </button>
-
-      <button type="button" onclick="resetPassword()">
-        Forgot Password?
-      </button>
-    </div>
-
-    <p id="loginMessage" class="message" aria-live="polite"></p>
-  </div>
+<h2>Student / Admin Login</h2>
+<div class="card">
+<input id="loginEmail" type="email" placeholder="Email Address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="loginStudent()">Login</button>
+<button onclick="resetPassword()">Forgot Password?</button>
+</div>
+<p id="loginMessage" class="message"></p>
+</div>
 </section>
 
 <section id="adminPanel" hidden>
-  <div class="container">
-    <h2>Admin Panel</h2>
-    <p>Manage student registrations and approvals.</p>
-    <div id="pendingStudents"></div>
-    <button type="button" onclick="logout()">Logout</button>
-  </div>
+<div class="container">
+<h2>Admin Dashboard</h2>
+<h3>Pending Student Approvals</h3>
+<div id="pendingStudents"></div>
+
+<h3>Approved Students</h3>
+<div id="approvedStudents"></div>
+
+<hr>
+<h2>Manage Academic Information</h2>
+<div class="card">
+<select id="editYear">
+<option value="1">Year 1</option>
+<option value="2">Year 2</option>
+<option value="3">Year 3</option>
+</select>
+
+<h3>Timetable</h3>
+<textarea id="editTimetable" placeholder="Enter timetable"></textarea>
+<h3>Credit Hours</h3>
+<textarea id="editCredits" placeholder="Enter credit hours"></textarea>
+<h3>Books</h3>
+<textarea id="editBooks" placeholder="Enter books and reading list"></textarea>
+<h3>Professors</h3>
+<textarea id="editProfessors" placeholder="Enter professor information"></textarea>
+<h3>Lessons and Materials</h3>
+<textarea id="editLessons" placeholder="Enter lessons and material references"></textarea>
+<button onclick="saveAcademicInfo()">Save Academic Information</button>
+<p id="academicMessage"></p>
+</div>
+
+<button onclick="logout()">Logout</button>
+</div>
 </section>
 
 <section id="studentDashboard" hidden>
-  <div class="container">
+<div class="container">
+<h2>Student Dashboard</h2>
+<p id="welcomeStudent"></p>
 
-    <h2>Student Dashboard</h2>
-    <p id="welcomeStudent"></p>
+<div class="card">
+<h3>My Program</h3>
+<p>PhD in Islamic Studies – Tafseer</p>
+<p>Duration: 3 years</p>
+<p id="studentYear"></p>
+<p>Approval status: Approved</p>
+</div>
 
-    <div class="card">
-      <h3>My Program</h3>
-      <p>PhD in Islamic Studies – Tafseer</p>
-      <p>Duration: 3 years</p>
-      <p>Approval status: Approved</p>
-    </div>
+<h2 id="yearHeading"></h2>
+<div class="grid">
+<div class="card item"><h3>Timetable</h3><p id="studentTimetable">Not yet provided.</p></div>
+<div class="card item"><h3>Credit Hours</h3><p id="studentCredits">Not yet provided.</p></div>
+<div class="card item"><h3>Books</h3><p id="studentBooks">Not yet provided.</p></div>
+<div class="card item"><h3>Professors</h3><p id="studentProfessors">Not yet provided.</p></div>
+<div class="card item"><h3>Lessons and Materials</h3><p id="studentLessons">Not yet provided.</p></div>
+<div class="card item"><h3>My Attendance</h3><p id="studentAttendance">No attendance record yet.</p></div>
+</div>
 
-    <h3>Academic Years</h3>
-
-    <div class="dashboard-grid">
-
-      <div class="card">
-        <h3>Year 1</h3>
-        <p>Foundations of Tafseer</p>
-        <p class="small">Sample course information</p>
-      </div>
-
-      <div class="card">
-        <h3>Year 2</h3>
-        <p>Advanced Tafseer Studies</p>
-        <p class="small">Sample course information</p>
-      </div>
-
-      <div class="card">
-        <h3>Year 3</h3>
-        <p>Research and Dissertation</p>
-        <p class="small">Sample course information</p>
-      </div>
-
-    </div>
-
-    <h3>Academic Information</h3>
-
-    <div class="dashboard-grid">
-
-      <div class="card">
-        <h3>Timetable</h3>
-        <p>Official timetable not yet provided.</p>
-      </div>
-
-      <div class="card">
-        <h3>Attendance</h3>
-        <p>Attendance records not yet available.</p>
-      </div>
-
-      <div class="card">
-        <h3>Credit Hours</h3>
-        <p>Official credit hours not yet provided.</p>
-      </div>
-
-      <div class="card">
-        <h3>Books</h3>
-        <p>Official reading list not yet provided.</p>
-      </div>
-
-      <div class="card">
-        <h3>Professors</h3>
-        <p>Professor information not yet provided.</p>
-      </div>
-
-      <div class="card">
-        <h3>Lessons and Materials</h3>
-        <p>Course lessons and materials will appear here.</p>
-      </div>
-
-    </div>
-
-    <p class="small">
-      All academic information above is illustrative.
-      It is not an official university timetable,
-      attendance record, credit structure or reading list.
-    </p>
-
-    <button type="button" onclick="logout()">Logout</button>
-
-  </div>
+<p class="small">Academic information is illustrative until verified official information is entered by the administrator.</p>
+<button onclick="logout()">Logout</button>
+</div>
 </section>
 
 <footer>
-  <p>Student Portal © 2026</p>
-  <p>Learn • Study • Achieve</p>
+<p>Student Portal © 2026</p>
+<p>Learn • Study • Achieve</p>
 </footer>
 
 <script type="module">
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-  signOut
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+getAuth,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,sendPasswordResetEmail,
+signOut,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
-  getFirestore,
-  doc,
-  setDoc,
-  getDoc,
-  collection,
-  getDocs,
-  updateDoc
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+getFirestore,doc,setDoc,getDoc,collection,
+getDocs,updateDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyD1AhLiAay63IUmERDQ_otL0mTsskUHfM4",
-  authDomain: "student-portal-system-f7b49.firebaseapp.com",
-  projectId: "student-portal-system-f7b49",
-  storageBucket: "student-portal-system-f7b49.firebasestorage.app",
-  messagingSenderId: "546491557026",
-  appId: "1:546491557026:web:d7bc5aa278c53f2140a3fb"
+const firebaseConfig={
+apiKey:"AIzaSyD1AhLiAay63IUmERDQ_otL0mTsskUHfM4",
+authDomain:"student-portal-system-f7b49.firebaseapp.com",
+projectId:"student-portal-system-f7b49",
+storageBucket:"student-portal-system-f7b49.firebasestorage.app",
+messagingSenderId:"546491557026",
+appId:"1:546491557026:web:d7bc5aa278c53f2140a3fb"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const ADMIN_UID="UOvV4qV5DnQrQrB3j9ONsP0bfY02";
+const $=id=>document.getElementById(id);
 
-const ADMIN_UID = "UOvV4qV5DnQrQrB3j9ONsP0bfY02";
-
-const message = document.getElementById("loginMessage");
-
-function showMessage(text) {
-  message.textContent = text;
+function message(t){$("loginMessage").textContent=t}
+function hidePanels(){
+$("adminPanel").hidden=true;
+$("studentDashboard").hidden=true;
+}
+function showAccount(){$("account").hidden=false}
+function hideAccount(){$("account").hidden=true}
+function makeCard(){
+const d=document.createElement("div");
+d.className="card";
+return d;
+}
+function addText(parent,text){
+const p=document.createElement("p");
+p.textContent=text;
+parent.appendChild(p);
 }
 
-function hidePanels() {
-  document.getElementById("adminPanel").hidden = true;
-  document.getElementById("studentDashboard").hidden = true;
+async function registerStudent(){
+const name=$("studentName").value.trim();
+const email=$("studentEmail").value.trim();
+const password=$("studentPassword").value;
+if(!name||!email||!password){message("Please fill in all fields.");return}
+if(password.length<6){message("Password must contain at least 6 characters.");return}
+try{
+const result=await createUserWithEmailAndPassword(auth,email,password);
+await setDoc(doc(db,"users",result.user.uid),{
+name,email,role:"student",approved:false,course:"phd-tafseer"
+});
+await signOut(auth);
+$("studentPassword").value="";
+message("Registration successful. Wait for admin approval.");
+}catch(e){message("Registration error: "+e.message)}
 }
 
-function showAccount() {
-  document.getElementById("account").hidden = false;
+async function resetPassword(){
+const email=$("loginEmail").value.trim()||$("studentEmail").value.trim();
+if(!email){message("Enter your email first.");return}
+try{
+await sendPasswordResetEmail(auth,email);
+message("Password reset email sent.");
+}catch(e){message("Password reset error: "+e.message)}
 }
 
-function hideAccount() {
-  document.getElementById("account").hidden = true;
+async function showAdminPanel(){
+if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
+hidePanels();hideAccount();$("adminPanel").hidden=false;
+const pending=$("pendingStudents"),approved=$("approvedStudents");
+pending.replaceChildren();approved.replaceChildren();
+
+try{
+const snapshot=await getDocs(collection(db,"users"));
+let pc=0,ac=0;
+snapshot.forEach(s=>{
+const student=s.data();
+if(student.role!=="student")return;
+const card=makeCard();
+addText(card,"Name: "+(student.name||""));
+addText(card,"Email: "+(student.email||""));
+
+if(student.approved!==true){
+pc++;
+const select=document.createElement("select");
+["1","2","3"].forEach(y=>{
+const o=document.createElement("option");
+o.value=y;o.textContent="Assign Year "+y;select.appendChild(o);
+});
+const button=document.createElement("button");
+button.textContent="Assign Year and Approve";
+button.onclick=async()=>{
+button.disabled=true;
+try{
+await updateDoc(doc(db,"users",s.id),{approved:true,year:select.value});
+card.replaceChildren();
+addText(card,(student.name||"Student")+" approved for Year "+select.value);
+}catch(e){button.disabled=false;alert(e.message)}
+};
+card.append(select,button);pending.appendChild(card);
+}else{
+ac++;
+addText(card,"Assigned year: "+(student.year||"Not assigned"));
+const select=document.createElement("select");
+["1","2","3"].forEach(y=>{
+const o=document.createElement("option");
+o.value=y;o.textContent="Year "+y;
+if(student.year===y)o.selected=true;
+select.appendChild(o);
+});
+const update=document.createElement("button");
+update.textContent="Update Student Year";
+update.onclick=async()=>{
+try{
+await updateDoc(doc(db,"users",s.id),{year:select.value});
+alert("Student year updated.");
+}catch(e){alert(e.message)}
+};
+
+const attendance=document.createElement("textarea");
+attendance.placeholder="Enter attendance record";
+attendance.value=student.attendance||"";
+const save=document.createElement("button");
+save.textContent="Save Attendance";
+save.onclick=async()=>{
+try{
+await updateDoc(doc(db,"users",s.id),{attendance:attendance.value});
+alert("Attendance saved.");
+}catch(e){alert(e.message)}
+};
+card.append(select,update,attendance,save);
+approved.appendChild(card);
+}
+});
+if(!pc)addText(pending,"No pending student approvals.");
+if(!ac)addText(approved,"No approved students yet.");
+}catch(e){addText(pending,"Could not load students: "+e.message)}
 }
 
-// Student registration
-async function registerStudent() {
-
-  const name = document.getElementById("studentName").value.trim();
-  const email = document.getElementById("studentEmail").value.trim();
-  const password = document.getElementById("studentPassword").value;
-  const course = document.getElementById("studentCourse").value;
-
-  if (!name || !email || !password) {
-    showMessage("Please fill in all registration fields.");
-    return;
-  }
-
-  if (password.length < 6) {
-    showMessage("Password must contain at least 6 characters.");
-    return;
-  }
-
-  try {
-    const result = await createUserWithEmailAndPassword(
-      auth, email, password
-    );
-
-    await setDoc(doc(db, "users", result.user.uid), {
-      name: name,
-      email: email,
-      role: "student",
-      approved: false,
-      course: course
-    });
-
-    showMessage(
-      "Registration successful. Please wait for admin approval."
-    );
-
-    document.getElementById("studentPassword").value = "";
-
-  } catch (error) {
-    console.error(error);
-    showMessage("Registration error: " + error.message);
-  }
+async function loadAcademicInfo(){
+const year=$("editYear").value;
+try{
+const snap=await getDoc(doc(db,"academicYears",year));
+const d=snap.exists()?snap.data():{};
+$("editTimetable").value=d.timetable||"";
+$("editCredits").value=d.credits||"";
+$("editBooks").value=d.books||"";
+$("editProfessors").value=d.professors||"";
+$("editLessons").value=d.lessons||"";
+$("academicMessage").textContent="Year "+year+" loaded.";
+}catch(e){$("academicMessage").textContent="Load error: "+e.message}
 }
 
-// Forgot password
-async function resetPassword() {
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const outputEmail = email ||
-    document.getElementById("studentEmail").value.trim();
-
-  if (!outputEmail) {
-    showMessage("Please enter your email address first.");
-    return;
-  }
-
-  try {
-    await sendPasswordResetEmail(auth, outputEmail);
-    showMessage("Password reset email sent. Check your inbox.");
-
-  } catch (error) {
-    showMessage("Password reset error: " + error.message);
-  }
+async function saveAcademicInfo(){
+if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
+$("academicMessage").textContent="Admin access required.";return;
+}
+const year=$("editYear").value;
+try{
+await setDoc(doc(db,"academicYears",year),{
+timetable:$("editTimetable").value,
+credits:$("editCredits").value,
+books:$("editBooks").value,
+professors:$("editProfessors").value,
+lessons:$("editLessons").value,
+updatedAt:new Date().toISOString()
+});
+$("academicMessage").textContent="Year "+year+" information saved.";
+}catch(e){$("academicMessage").textContent="Save error: "+e.message}
 }
 
-// Admin panel
-async function showAdminPanel() {
+async function showStudentDashboard(user){
+hidePanels();hideAccount();
+try{
+const snap=await getDoc(doc(db,"users",user.uid));
+if(!snap.exists()){showAccount();message("Student record not found.");return}
+const student=snap.data();
+if(student.approved!==true){
+await signOut(auth);showAccount();message("Your account is waiting for approval.");return;
+}
+if(student.course!=="phd-tafseer"){
+await signOut(auth);showAccount();message("Your selected program is unavailable.");return;
+}
+if(!["1","2","3"].includes(student.year)){
+await signOut(auth);showAccount();message("Your academic year has not been assigned. Contact admin.");return;
+}
+$("welcomeStudent").textContent="Welcome, "+student.name;
+$("studentYear").textContent="Your assigned academic year: Year "+student.year;
+$("yearHeading").textContent="Your Academic Information — Year "+student.year;
+$("studentAttendance").textContent=student.attendance||"No attendance record yet.";
 
-  if (!auth.currentUser ||
-      auth.currentUser.uid !== ADMIN_UID) {
-    return;
-  }
-
-  hidePanels();
-  hideAccount();
-
-  const panel = document.getElementById("adminPanel");
-  const list = document.getElementById("pendingStudents");
-
-  panel.hidden = false;
-  list.replaceChildren();
-
-  try {
-
-    const snapshot = await getDocs(collection(db, "users"));
-    let pendingCount = 0;
-
-    snapshot.forEach((studentDoc) => {
-
-      const student = studentDoc.data();
-
-      if (student.role === "student" &&
-          student.approved === false) {
-
-        pendingCount++;
-
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const name = document.createElement("p");
-        name.textContent = "Name: " + student.name;
-
-        const email = document.createElement("p");
-        email.textContent = "Email: " + student.email;
-
-        const course = document.createElement("p");
-        course.textContent =
-          "Program: " +
-          (student.course === "phd-tafseer"
-            ? "PhD Islamic Studies – Tafseer"
-            : "Unknown program");
-
-        const approveButton = document.createElement("button");
-        approveButton.textContent = "Approve Student";
-
-        approveButton.onclick = async () => {
-
-          approveButton.disabled = true;
-
-          try {
-
-            await updateDoc(
-              doc(db, "users", studentDoc.id),
-              { approved: true }
-            );
-
-            card.replaceChildren();
-
-            const approvedText = document.createElement("p");
-            approvedText.textContent =
-              student.name + " has been approved.";
-
-            card.appendChild(approvedText);
-
-          } catch (error) {
-
-            approveButton.disabled = false;
-            alert("Approval error: " + error.message);
-
-          }
-        };
-
-        card.append(name, email, course, approveButton);
-        list.appendChild(card);
-      }
-    });
-
-    if (pendingCount === 0) {
-      const empty = document.createElement("p");
-      empty.textContent = "No pending student approvals.";
-      list.appendChild(empty);
-    }
-
-  } catch (error) {
-
-    const errorText = document.createElement("p");
-    errorText.textContent =
-      "Could not load students: " + error.message;
-
-    list.appendChild(errorText);
-  }
+const academic=await getDoc(doc(db,"academicYears",student.year));
+const d=academic.exists()?academic.data():{};
+$("studentTimetable").textContent=d.timetable||"Not yet provided.";
+$("studentCredits").textContent=d.credits||"Not yet provided.";
+$("studentBooks").textContent=d.books||"Not yet provided.";
+$("studentProfessors").textContent=d.professors||"Not yet provided.";
+$("studentLessons").textContent=d.lessons||"Not yet provided.";
+$("studentDashboard").hidden=false;
+message("Student login successful.");
+}catch(e){showAccount();message("Dashboard error: "+e.message)}
 }
 
-// Student dashboard
-async function showStudentDashboard(user) {
-
-  hidePanels();
-  hideAccount();
-
-  try {
-
-    const userDoc = await getDoc(doc(db, "users", user.uid));
-
-    if (!userDoc.exists()) {
-      showAccount();
-      showMessage("Student record not found. Contact the administrator.");
-      return;
-    }
-
-    const student = userDoc.data();
-
-    if (student.approved !== true) {
-      await signOut(auth);
-      showAccount();
-      showMessage("Your account is waiting for admin approval.");
-      return;
-    }
-
-    if (student.course !== "phd-tafseer") {
-      await signOut(auth);
-      showAccount();
-      showMessage("Your selected program is not available.");
-      return;
-    }
-
-    document.getElementById("welcomeStudent").textContent =
-      "Welcome, " + student.name;
-
-    document.getElementById("studentDashboard").hidden = false;
-
-    showMessage("Student login successful.");
-
-  } catch (error) {
-
-    showAccount();
-    showMessage("Dashboard error: " + error.message);
-
-  }
+async function loginStudent(){
+const email=$("loginEmail").value.trim();
+const password=$("loginPassword").value;
+if(!email||!password){message("Enter your email and password.");return}
+try{
+const result=await signInWithEmailAndPassword(auth,email,password);
+if(result.user.uid===ADMIN_UID){
+message("Admin login successful.");
+await showAdminPanel();await loadAcademicInfo();
+}else{await showStudentDashboard(result.user)}
+}catch(e){message("Login error: "+e.message)}
 }
 
-// Login
-async function loginStudent() {
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  if (!email || !password) {
-    showMessage("Enter your email and password.");
-    return;
-  }
-
-  try {
-
-    const result = await signInWithEmailAndPassword(
-      auth, email, password
-    );
-
-    if (result.user.uid === ADMIN_UID) {
-
-      showMessage("Admin login successful.");
-      await showAdminPanel();
-
-    } else {
-
-      await showStudentDashboard(result.user);
-
-    }
-
-  } catch (error) {
-
-    showMessage("Login error: " + error.message);
-
-  }
+async function logout(){
+try{
+await signOut(auth);hidePanels();showAccount();
+$("loginPassword").value="";
+message("You have logged out successfully.");
+}catch(e){message("Logout error: "+e.message)}
 }
 
-// Logout
-async function logout() {
+window.registerStudent=registerStudent;
+window.loginStudent=loginStudent;
+window.resetPassword=resetPassword;
+window.logout=logout;
+window.saveAcademicInfo=saveAcademicInfo;
 
-  try {
+$("editYear").addEventListener("change",loadAcademicInfo);
 
-    await signOut(auth);
-
-    hidePanels();
-    showAccount();
-
-    document.getElementById("loginPassword").value = "";
-
-    showMessage("You have logged out successfully.");
-
-  } catch (error) {
-
-    showMessage("Logout error: " + error.message);
-
-  }
-}
-
-// Make functions available to HTML buttons
-window.registerStudent = registerStudent;
-window.loginStudent = loginStudent;
-window.resetPassword = resetPassword;
-window.logout = logout;
-
-// Restore the correct screen after a page reload
-import { onAuthStateChanged } from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-onAuthStateChanged(auth, async (user) => {
-
-  hidePanels();
-  showAccount();
-
-  if (!user) return;
-
-  if (user.uid === ADMIN_UID) {
-    await showAdminPanel();
-  } else {
-    await showStudentDashboard(user);
-  }
+onAuthStateChanged(auth,async user=>{
+hidePanels();showAccount();
+if(!user)return;
+if(user.uid===ADMIN_UID){
+await showAdminPanel();await loadAcademicInfo();
+}else{await showStudentDashboard(user)}
 });
 
-console.log("Student Portal Firebase initialized.");
-
+console.log("Student Portal initialized.");
 </script>
-
 </body>
 </html>
