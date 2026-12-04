@@ -154,9 +154,62 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+async function registerStudent() {
+  const name = document.getElementById("studentName").value;
+  const email = document.getElementById("studentEmail").value;
+  const password = document.getElementById("studentPassword").value;
+  const message = document.getElementById("loginMessage");
 
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    await setDoc(doc(db, "users", result.user.uid), {
+      name: name,
+      email: email,
+      role: "student",
+      approved: false
+    });
+    message.textContent = "Registration successful. Wait for admin approval.";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+async function loginStudent() {
+  const email = document.getElementById("studentEmail").value;
+  const password = document.getElementById("studentPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    const userDoc = await getDoc(doc(db, "users", result.user.uid));
+
+    if (userDoc.exists() && userDoc.data().approved === true) {
+      message.textContent = "Login successful!";
+    } else {
+      message.textContent = "Your account is waiting for admin approval.";
+    }
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
 console.log("Firebase connected!");
 </script>
+<section id="student-login">
+  <h2>Student Registration & Login</h2>
 
+  <input id="studentName" type="text" placeholder="Full Name">
+  <br><br>
+
+  <input id="studentEmail" type="email" placeholder="Email Address">
+  <br><br>
+
+  <input id="studentPassword" type="password" placeholder="Password">
+  <br><br>
+
+  <button onclick="registerStudent()">Register</button>
+  <button onclick="loginStudent()">Login</button>
+
+  <p id="loginMessage"></p>
+</section>
 </body>
 </html>
