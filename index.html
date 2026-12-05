@@ -1,414 +1,355 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Portal</title>
+<meta name="theme-color" content="#101f35">
+<title>بوابة الطالب | Student Portal</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--navy:#101f35;--navy2:#172d49;--teal:#1c8c83;--teal2:#2aada0;--gold:#c7a66a;--paper:#f5f3ed;--white:#fff;--ink:#1b2b40;--muted:#718096;--line:#e5e8eb;--shadow:0 18px 55px rgba(16,31,53,.10)}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#17345f}
-header,footer{background:#123b78;color:white;text-align:center;padding:22px}
-nav{background:white;padding:15px;text-align:center}
-nav a{margin:8px;color:#123b78;text-decoration:none;font-weight:bold}
-section{padding:24px 15px;text-align:center}
-.hero{background:#dce9ff;padding:35px}
-.container{max-width:950px;margin:auto}
-.card{background:white;padding:20px;margin:12px auto;border-radius:12px;box-shadow:0 2px 8px #0001}
-input,select,textarea{display:block;width:min(95%,500px);padding:12px;margin:10px auto;border:1px solid #cbd5e1;border-radius:6px;font-size:15px}
-textarea{min-height:100px;font-family:Arial}
-button,.btn{display:inline-block;background:#123b78;color:white;padding:12px 18px;margin:6px;border:0;border-radius:7px;cursor:pointer;text-decoration:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.item{text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
-.small{color:#64748b;font-size:14px}
-.message{font-weight:bold;overflow-wrap:anywhere}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button,.btn{border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s}
+button:disabled{opacity:.55;cursor:wait}
 [hidden]{display:none!important}
+.topline{height:5px;background:linear-gradient(90deg,var(--gold),var(--teal),var(--navy))}
+.site-header{height:76px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);border-bottom:1px solid rgba(255,255,255,.1)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{width:43px;height:43px;border:1px solid rgba(199,166,106,.8);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:22px;position:relative}
+.brand-mark:after{content:"";position:absolute;inset:5px;border:1px solid rgba(199,166,106,.35);border-radius:9px;transform:rotate(45deg)}
+.brand-name{font-size:16px;font-weight:700;letter-spacing:.7px}
+.brand-sub{font-size:10px;color:#aab8c8;letter-spacing:1.8px;margin-top:3px}
+.header-actions{display:flex;align-items:center;gap:12px}
+.lang-btn{background:rgba(255,255,255,.09);color:white;border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:9px 16px;font-size:13px}
+.lang-btn:hover{background:rgba(255,255,255,.16)}
+main{max-width:1180px;margin:auto;padding:clamp(28px,6vw,76px) 20px 70px}
+.login-layout{display:grid;grid-template-columns:1.05fr .95fr;min-height:590px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #e9e6dd}
+.visual-panel{background:radial-gradient(circle at 15% 20%,rgba(42,173,160,.18),transparent 28%),linear-gradient(145deg,#142943,#0d1a2c 75%);color:white;padding:clamp(30px,5vw,66px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.visual-panel:before,.visual-panel:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(199,166,106,.16);transform:rotate(45deg);border-radius:38px;pointer-events:none}
+.visual-panel:before{top:-210px;inset-inline-end:-150px}
+.visual-panel:after{bottom:-250px;inset-inline-start:-170px;width:440px;height:440px}
+.pattern{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(30deg,transparent 47%,#c7a66a 48%,#c7a66a 49%,transparent 50%),linear-gradient(150deg,transparent 47%,#c7a66a 48%,#c7a66a 49%,transparent 50%);background-size:58px 58px;mask-image:linear-gradient(120deg,black,transparent 85%)}
+.visual-content,.visual-foot{position:relative;z-index:1}
+.eyebrow{color:#d5bd8e;font-size:12px;letter-spacing:2px;font-weight:600}
+.visual-panel h1{font-family:"Amiri",serif;font-size:clamp(36px,5vw,58px);line-height:1.35;margin:22px 0 14px;font-weight:700}
+.visual-panel p{color:#c5d0dc;line-height:2;font-size:15px;max-width:420px;margin:0}
+.ornament{margin:38px 0 26px;display:flex;align-items:center;gap:12px;color:var(--gold)}
+.ornament span{height:1px;width:60px;background:var(--gold);opacity:.7}
+.visual-foot{font-size:12px;color:#9eafc1;line-height:1.9}
+.auth-panel{padding:clamp(28px,5vw,62px);display:flex;flex-direction:column;justify-content:center}
+.auth-heading{margin-bottom:27px}
+.kicker{color:var(--teal);font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.auth-heading h2{font-size:28px;margin:9px 0 7px;color:var(--navy)}
+.auth-heading p{margin:0;color:var(--muted);font-size:14px}
+.field{margin:15px 0}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:#34445a}
+.field input,.field select,.field textarea,.admin-card textarea,.admin-card select,.student-card textarea{width:100%;padding:13px 14px;border:1px solid #dce2e7;border-radius:10px;background:#fbfcfd;color:var(--ink);outline:none;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus,.admin-card textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(28,140,131,.1)}
+.primary-btn{width:100%;background:var(--teal);color:white;padding:14px;border-radius:10px;font-weight:700;margin-top:9px;box-shadow:0 7px 18px rgba(28,140,131,.18)}
+.primary-btn:hover{background:#16776f;transform:translateY(-1px)}
+.text-btn{background:transparent;color:var(--teal);padding:10px 4px;font-size:13px;font-weight:600}
+.text-btn:hover{color:var(--navy)}
+.auth-links{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:13px}
+.message{min-height:24px;margin:13px 0 0;font-size:13px;font-weight:600;color:#a14b38;overflow-wrap:anywhere;line-height:1.7}
+.message.success{color:#16776f}
+.divider{height:1px;background:var(--line);margin:25px 0}
+.register-title{font-size:18px;margin:0 0 4px;color:var(--navy)}
+.register-note{font-size:12px;color:var(--muted);margin:0 0 15px}
+.dashboard-shell{background:#fff;border:1px solid #e8e7e0;border-radius:22px;padding:clamp(20px,4vw,42px);box-shadow:var(--shadow)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:23px;margin-bottom:25px}
+.dash-title h1{margin:5px 0;color:var(--navy);font-size:27px}
+.dash-title p{margin:0;color:var(--muted);font-size:13px}
+.logout-btn{background:#f1f5f5;color:#375467;padding:10px 17px;border-radius:9px;font-size:13px;font-weight:600}
+.logout-btn:hover{background:#e5eeee}
+.welcome-strip{background:linear-gradient(110deg,#122941,#1b4d5a);color:white;border-radius:16px;padding:23px 26px;margin-bottom:22px;position:relative;overflow:hidden}
+.welcome-strip:after{content:"✧";position:absolute;font-size:130px;color:rgba(255,255,255,.06);inset-inline-end:28px;top:-35px}
+.welcome-strip small{color:#a8d7d0;letter-spacing:1px}
+.welcome-strip h2{margin:7px 0 0;font-size:22px;position:relative;z-index:1}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}
+.info-tile{border:1px solid var(--line);border-radius:13px;padding:18px;background:#fff}
+.info-tile small{color:var(--muted);font-size:12px}
+.info-tile strong{display:block;color:var(--navy);font-size:15px;margin-top:8px}
+.section-heading{display:flex;align-items:center;gap:12px;margin:30px 0 15px}
+.section-heading:before{content:"";width:4px;height:24px;background:var(--gold);border-radius:5px}
+.section-heading h2{font-size:19px;color:var(--navy);margin:0}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.student-card,.admin-card{border:1px solid var(--line);border-radius:13px;padding:18px;background:#fff;min-width:0}
+.student-card h3,.admin-card h3{margin:0 0 10px;color:var(--navy);font-size:15px}
+.student-card p{margin:0;color:#566579;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:13px}
+.material-card{background:#f7f7f1;border:1px solid #e7e2d4;border-radius:15px;padding:22px;margin-top:16px}
+.material-card h3{margin:0 0 7px;color:var(--navy)}
+.material-card p{font-size:13px;color:var(--muted)}
+.download-btn{background:var(--navy);color:white;padding:12px 17px;border-radius:9px;font-size:13px;font-weight:600}
+.download-btn:hover{background:#254564}
+.admin-section{margin-top:27px}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.admin-card p{font-size:13px;color:#536277;overflow-wrap:anywhere}
+.admin-card button{background:var(--teal);color:white;padding:10px 13px;border-radius:8px;margin:7px 4px 0 0;font-size:12px}
+.admin-card textarea{min-height:75px;margin:7px 0;resize:vertical}
+.admin-card select{margin:7px 0}
+.admin-form{background:#f8faf9;border:1px solid var(--line);border-radius:15px;padding:20px;margin-top:20px}
+.admin-form label{font-size:13px;font-weight:600;display:block;margin:13px 0 5px}
+.admin-form textarea,.admin-form select{width:100%;padding:12px;border:1px solid #dce2e7;border-radius:9px;background:white}
+.admin-form textarea{min-height:85px;resize:vertical}
+.admin-form button{background:var(--teal);color:#fff;padding:12px 18px;border-radius:9px;margin-top:14px}
+.status-note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:20px}
+.site-footer{text-align:center;color:#8a96a4;font-size:11px;padding:24px 15px 35px}
+.site-footer strong{color:#5b6b7c}
+[dir="ltr"] .visual-panel{text-align:left}
+[dir="ltr"] .field label{text-align:left}
+[dir="ltr"] .student-card,[dir="ltr"] .admin-card{text-align:left}
+@media(max-width:780px){.login-layout{grid-template-columns:1fr}.visual-panel{min-height:300px;padding:30px}.visual-panel h1{font-size:39px;margin:12px 0}.ornament{margin:20px 0}.visual-foot{margin-top:25px}.auth-panel{padding:28px 22px}.site-header{height:68px}.brand-sub{font-size:9px}.dashboard-shell{padding:19px}}
+@media(max-width:420px){.brand-name{font-size:13px}.brand-mark{width:38px;height:38px}.header-actions{gap:5px}.lang-btn{padding:8px 11px}.visual-panel{min-height:270px}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>STUDENT PORTAL</h1>
-<p>Your Online Learning Platform</p>
+<div class="topline"></div>
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-mark">۞</div>
+    <div><div class="brand-name" data-i18n="brand">بوابة الطالب</div><div class="brand-sub">STUDENT PORTAL</div></div>
+  </div>
+  <div class="header-actions"><button class="lang-btn" id="languageButton" type="button" onclick="toggleLanguage()">English</button></div>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#program">Program</a>
-<a href="#account">Login</a>
-</nav>
-
-<div class="hero" id="home">
-<h2>Welcome to Student Portal</h2>
-<p>Learn, grow and achieve your academic goals.</p>
-<a class="btn" href="#program">Explore Program</a>
-</div>
-
-<section id="program">
-<div class="container">
-<h2>Academic Program</h2>
-<div class="card">
-<h3>PhD in Islamic Studies – Tafseer</h3>
-<p>Program duration: 3 years</p>
-<p class="small">Independent demonstration learning portal. Official academic information must be verified.</p>
-</div>
-</div>
+<main>
+<section id="accountView" class="login-layout">
+  <div class="visual-panel">
+    <div class="pattern"></div>
+    <div class="visual-content">
+      <div class="eyebrow" data-i18n="eyebrow">مساحة للتعلّم والبحث والمعرفة</div>
+      <h1 data-i18n="heroTitle">رحلتك العلمية<br>تبدأ من هنا</h1>
+      <p data-i18n="heroText">بوابتك الأكاديمية للوصول إلى معلوماتك الدراسية وموادك التعليمية في مكان واحد.</p>
+      <div class="ornament"><span></span> ۞ <span></span></div>
+    </div>
+    <div class="visual-foot" data-i18n="visualFoot">بوابة تعليمية رقمية<br>تعلّم • ابحث • ارتقِ بالمعرفة</div>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-heading">
+      <div class="kicker" data-i18n="welcomeBack">مرحباً بعودتك</div>
+      <h2 data-i18n="loginTitle">تسجيل الدخول</h2>
+      <p data-i18n="loginSubtitle">أدخل بيانات حسابك للمتابعة إلى بوابتك.</p>
+    </div>
+    <div class="field"><label for="loginEmail" data-i18n="emailLabel">البريد الإلكتروني</label><input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com"></div>
+    <div class="field"><label for="loginPassword" data-i18n="passwordLabel">كلمة المرور</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <button class="primary-btn" type="button" onclick="loginStudent()" data-i18n="loginButton">دخول إلى الحساب <span>←</span></button>
+    <div class="auth-links"><button class="text-btn" type="button" onclick="resetPassword()" data-i18n="forgot">نسيت كلمة المرور؟</button><button class="text-btn" type="button" onclick="toggleRegistration()" data-i18n="createAccount">إنشاء حساب طالب</button></div>
+    <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+    <div class="divider"></div>
+    <div id="registrationBox" hidden>
+      <h3 class="register-title" data-i18n="registerTitle">تسجيل طالب جديد</h3>
+      <p class="register-note" data-i18n="registerNote">سيتم تفعيل الحساب بعد مراجعة المسؤول.</p>
+      <div class="field"><label for="studentName" data-i18n="fullName">الاسم الكامل</label><input id="studentName" autocomplete="name" placeholder="الاسم الكامل"></div>
+      <div class="field"><label for="studentEmail" data-i18n="emailLabel">البريد الإلكتروني</label><input id="studentEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+      <div class="field"><label for="studentPassword" data-i18n="passwordLabel">كلمة المرور</label><input id="studentPassword" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"></div>
+      <div class="field"><label for="studentCourse" data-i18n="programLabel">البرنامج</label><select id="studentCourse"><option value="phd-tafseer">دكتوراه الدراسات الإسلامية – التفسير</option></select></div>
+      <button class="primary-btn" type="button" onclick="registerStudent()" data-i18n="registerButton">إرسال طلب التسجيل</button>
+      <button class="text-btn" type="button" onclick="toggleRegistration()" data-i18n="backToLogin">العودة إلى تسجيل الدخول</button>
+    </div>
+  </div>
 </section>
 
-<section id="account">
-<div class="container">
-<h2>Student Registration</h2>
-<div class="card">
-<input id="studentName" placeholder="Full Name">
-<input id="studentEmail" type="email" placeholder="Email Address">
-<input id="studentPassword" type="password" placeholder="Create Password">
-<select id="studentCourse">
-<option value="phd-tafseer">PhD in Islamic Studies – Tafseer</option>
-</select>
-<button onclick="registerStudent()">Register</button>
-</div>
-
-<h2>Student / Admin Login</h2>
-<div class="card">
-<input id="loginEmail" type="email" placeholder="Email Address">
-<input id="loginPassword" type="password" placeholder="Password">
-<button onclick="loginStudent()">Login</button>
-<button onclick="resetPassword()">Forgot Password?</button>
-</div>
-<p id="loginMessage" class="message"></p>
-</div>
+<section id="adminPanel" class="dashboard-shell" hidden>
+  <div class="dash-top"><div class="dash-title"><div class="kicker" data-i18n="adminPortal">إدارة البوابة</div><h1 data-i18n="adminDashboard">لوحة تحكم المسؤول</h1><p data-i18n="adminSubtitle">إدارة طلبات الطلاب والمعلومات الأكاديمية</p></div><button class="logout-btn" onclick="logout()" data-i18n="logout">تسجيل الخروج</button></div>
+  <div class="admin-section"><div class="section-heading"><h2 data-i18n="pendingTitle">طلبات التسجيل المعلّقة</h2></div><div id="pendingStudents" class="admin-grid"></div></div>
+  <div class="admin-section"><div class="section-heading"><h2 data-i18n="approvedTitle">الطلاب المقبولون</h2></div><div id="approvedStudents" class="admin-grid"></div></div>
+  <div class="admin-section"><div class="section-heading"><h2 data-i18n="manageAcademic">إدارة المعلومات الأكاديمية</h2></div>
+    <div class="admin-form">
+      <label for="editYear" data-i18n="academicYear">السنة الدراسية</label><select id="editYear"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option></select>
+      <label for="editTimetable" data-i18n="timetable">الجدول الدراسي</label><textarea id="editTimetable"></textarea>
+      <label for="editCredits" data-i18n="credits">الساعات المعتمدة</label><textarea id="editCredits"></textarea>
+      <label for="editBooks" data-i18n="books">الكتب والمراجع</label><textarea id="editBooks"></textarea>
+      <label for="editProfessors" data-i18n="professors">الأساتذة</label><textarea id="editProfessors"></textarea>
+      <label for="editLessons" data-i18n="lessons">الدروس والمواد</label><textarea id="editLessons"></textarea>
+      <button type="button" onclick="saveAcademicInfo()" data-i18n="saveAcademic">حفظ المعلومات الأكاديمية</button>
+      <p id="academicMessage" class="message"></p>
+    </div>
+  </div>
 </section>
 
-<section id="adminPanel" hidden>
-<div class="container">
-<h2>Admin Dashboard</h2>
-<h3>Pending Student Approvals</h3>
-<div id="pendingStudents"></div>
-
-<h3>Approved Students</h3>
-<div id="approvedStudents"></div>
-
-<hr>
-<h2>Manage Academic Information</h2>
-<div class="card">
-<select id="editYear">
-<option value="1">Year 1</option>
-<option value="2">Year 2</option>
-<option value="3">Year 3</option>
-</select>
-
-<h3>Timetable</h3>
-<textarea id="editTimetable" placeholder="Enter timetable"></textarea>
-<h3>Credit Hours</h3>
-<textarea id="editCredits" placeholder="Enter credit hours"></textarea>
-<h3>Books</h3>
-<textarea id="editBooks" placeholder="Enter books and reading list"></textarea>
-<h3>Professors</h3>
-<textarea id="editProfessors" placeholder="Enter professor information"></textarea>
-<h3>Lessons and Materials</h3>
-<textarea id="editLessons" placeholder="Enter lessons and material references"></textarea>
-<button onclick="saveAcademicInfo()">Save Academic Information</button>
-<p id="academicMessage"></p>
-</div>
-
-<button onclick="logout()">Logout</button>
-</div>
+<section id="studentDashboard" class="dashboard-shell" hidden>
+  <div class="dash-top"><div class="dash-title"><div class="kicker" data-i18n="studentSpace">المساحة الأكاديمية</div><h1 data-i18n="studentDashboard">لوحة الطالب</h1><p data-i18n="studentSubtitle">معلومات برنامجك وموادك الدراسية</p></div><button class="logout-btn" onclick="logout()" data-i18n="logout">تسجيل الخروج</button></div>
+  <div class="welcome-strip"><small data-i18n="welcomeStudentLabel">أهلاً بك في بوابتك</small><h2 id="welcomeStudent"></h2></div>
+  <div class="info-grid">
+    <div class="info-tile"><small data-i18n="programLabel">البرنامج</small><strong data-i18n="programName">دكتوراه الدراسات الإسلامية – التفسير</strong></div>
+    <div class="info-tile"><small data-i18n="duration">مدة البرنامج</small><strong data-i18n="threeYears">ثلاث سنوات</strong></div>
+    <div class="info-tile"><small data-i18n="assignedYear">السنة الدراسية المحددة</small><strong id="studentYear"></strong></div>
+    <div class="info-tile"><small data-i18n="approvalStatus">حالة القبول</small><strong data-i18n="approved">مقبول</strong></div>
+  </div>
+  <div class="section-heading"><h2 id="yearHeading"></h2></div>
+  <div class="material-card" id="year1Materials" hidden><h3 data-i18n="studyMaterials">المواد الدراسية</h3><p data-i18n="year1Access">يمكنك الوصول إلى مواد السنة الأولى من هنا.</p><a class="download-btn" href="https://shafi926485-ctrl.github.io/student-portal/PhD_Tafseer_Year_1_Course_Materials.pdf" target="_blank" rel="noopener" data-i18n="downloadPdf">فتح ملف التفسير للسنة الأولى ↗</a></div>
+  <div class="cards-grid" style="margin-top:16px">
+    <div class="student-card"><h3 data-i18n="timetable">الجدول الدراسي</h3><p id="studentTimetable">لم تتم الإضافة بعد.</p></div>
+    <div class="student-card"><h3 data-i18n="credits">الساعات المعتمدة</h3><p id="studentCredits">لم تتم الإضافة بعد.</p></div>
+    <div class="student-card"><h3 data-i18n="books">الكتب والمراجع</h3><p id="studentBooks">لم تتم الإضافة بعد.</p></div>
+    <div class="student-card"><h3 data-i18n="professors">الأساتذة</h3><p id="studentProfessors">لم تتم الإضافة بعد.</p></div>
+    <div class="student-card"><h3 data-i18n="lessons">الدروس والمواد</h3><p id="studentLessons">لم تتم الإضافة بعد.</p></div>
+    <div class="student-card"><h3 data-i18n="attendance">الحضور</h3><p id="studentAttendance">لا يوجد سجل حضور بعد.</p></div>
+  </div>
+  <p class="status-note" data-i18n="academicNote">تعتمد المعلومات الأكاديمية المعروضة على البيانات التي يضيفها مسؤول البوابة.</p>
 </section>
-
-<section id="studentDashboard" hidden>
-<div class="container">
-<h2>Student Dashboard</h2>
-<p id="welcomeStudent"></p>
-
-<div class="card">
-<h3>My Program</h3>
-<p>PhD in Islamic Studies – Tafseer</p>
-<p>Duration: 3 years</p>
-<p id="studentYear"></p>
-<p>Approval status: Approved</p>
-</div>
-
-<h2 id="yearHeading"></h2>
-
-<div class="card" id="year1Materials" hidden>
-<h2>Study Materials</h2>
-<p>PhD in Islamic Studies – Tafseer | Year 1</p>
-<p>Access your Year 1 course materials below.</p>
-<a class="btn"
-href="https://shafi926485-ctrl.github.io/student-portal/PhD_Tafseer_Year_1_Course_Materials.pdf"
-target="_blank" rel="noopener">
-Download Year 1 Tafseer PDF
-</a>
-</div>
-
-<div class="grid">
-<div class="card item"><h3>Timetable</h3><p id="studentTimetable">Not yet provided.</p></div>
-<div class="card item"><h3>Credit Hours</h3><p id="studentCredits">Not yet provided.</p></div>
-<div class="card item"><h3>Books</h3><p id="studentBooks">Not yet provided.</p></div>
-<div class="card item"><h3>Professors</h3><p id="studentProfessors">Not yet provided.</p></div>
-<div class="card item"><h3>Lessons and Materials</h3><p id="studentLessons">Not yet provided.</p></div>
-<div class="card item"><h3>My Attendance</h3><p id="studentAttendance">No attendance record yet.</p></div>
-</div>
-
-<p class="small">Academic information is illustrative until verified official information is entered by the administrator.</p>
-<button onclick="logout()">Logout</button>
-</div>
-</section>
-
-<footer>
-<p>Student Portal © 2026</p>
-<p>Learn • Study • Achieve</p>
-</footer>
+</main>
+<footer class="site-footer"><strong data-i18n="footerBrand">بوابة الطالب</strong><br><span>© 2026 · <span data-i18n="footerLine">تعلّم • ادرس • حقق أهدافك</span></span></footer>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
-import {
-getAuth,createUserWithEmailAndPassword,
-signInWithEmailAndPassword,sendPasswordResetEmail,
-signOut,onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-import {
-getFirestore,doc,setDoc,getDoc,collection,
-getDocs,updateDoc
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,collection,getDocs,updateDoc} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyD1AhLiAay63IUmERDQ_otL0mTsskUHfM4",
+apiKey:"AIzaSyD1AhLiAay63IUmERDQ_otL0mTsskUH4",
 authDomain:"student-portal-system-f7b49.firebaseapp.com",
 projectId:"student-portal-system-f7b49",
 storageBucket:"student-portal-system-f7b49.firebasestorage.app",
 messagingSenderId:"546491557026",
 appId:"1:546491557026:web:d7bc5aa278c53f2140a3fb"
 };
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const ADMIN_UID="UOvV4qV5DnQrQrB3j9ONsP0bfY02";
 const $=id=>document.getElementById(id);
+let currentLanguage="ar";
 
-function message(t){$("loginMessage").textContent=t}
-function hidePanels(){
-$("adminPanel").hidden=true;
-$("studentDashboard").hidden=true;
+const translations={
+ar:{
+brand:"بوابة الطالب",eyebrow:"مساحة للتعلّم والبحث والمعرفة",heroTitle:"رحلتك العلمية<br>تبدأ من هنا",heroText:"بوابتك الأكاديمية للوصول إلى معلوماتك الدراسية وموادك التعليمية في مكان واحد.",visualFoot:"بوابة تعليمية رقمية<br>تعلّم • ابحث • ارتقِ بالمعرفة",welcomeBack:"مرحباً بعودتك",loginTitle:"تسجيل الدخول",loginSubtitle:"أدخل بيانات حسابك للمتابعة إلى بوابتك.",emailLabel:"البريد الإلكتروني",passwordLabel:"كلمة المرور",loginButton:"دخول إلى الحساب ←",forgot:"نسيت كلمة المرور؟",createAccount:"إنشاء حساب طالب",registerTitle:"تسجيل طالب جديد",registerNote:"سيتم تفعيل الحساب بعد مراجعة المسؤول.",fullName:"الاسم الكامل",programLabel:"البرنامج",registerButton:"إرسال طلب التسجيل",backToLogin:"العودة إلى تسجيل الدخول",adminPortal:"إدارة البوابة",adminDashboard:"لوحة تحكم المسؤول",adminSubtitle:"إدارة طلبات الطلاب والمعلومات الأكاديمية",logout:"تسجيل الخروج",pendingTitle:"طلبات التسجيل المعلّقة",approvedTitle:"الطلاب المقبولون",manageAcademic:"إدارة المعلومات الأكاديمية",academicYear:"السنة الدراسية",timetable:"الجدول الدراسي",credits:"الساعات المعتمدة",books:"الكتب والمراجع",professors:"الأساتذة",lessons:"الدروس والمواد",saveAcademic:"حفظ المعلومات الأكاديمية",studentDashboard:"لوحة الطالب",studentSpace:"المساحة الأكاديمية",studentSubtitle:"معلومات برنامجك وموادك الدراسية",welcomeStudentLabel:"أهلاً بك في بوابتك",programName:"دكتوراه الدراسات الإسلامية – التفسير",duration:"مدة البرنامج",threeYears:"ثلاث سنوات",assignedYear:"السنة الدراسية المحددة",approvalStatus:"حالة القبول",approved:"مقبول",studyMaterials:"المواد الدراسية",year1Access:"يمكنك الوصول إلى مواد السنة الأولى من هنا.",downloadPdf:"فتح ملف التفسير للسنة الأولى ↗",attendance:"الحضور",academicNote:"تعتمد المعلومات الأكاديمية المعروضة على البيانات التي يضيفها مسؤول البوابة.",footerBrand:"بوابة الطالب",footerLine:"تعلّم • ادرس • حقق أهدافك",
+fillFields:"يرجى تعبئة جميع الحقول.",passwordShort:"يجب ألا تقل كلمة المرور عن 6 أحرف.",registerSuccess:"تم التسجيل بنجاح. يرجى انتظار موافقة المسؤول.",registerError:"خطأ في التسجيل: ",enterEmail:"أدخل بريدك الإلكتروني أولاً.",resetSent:"تم إرسال رابط إعادة تعيين كلمة المرور.",resetError:"خطأ في إعادة تعيين كلمة المرور: ",enterLogin:"أدخل البريد الإلكتروني وكلمة المرور.",loginSuccess:"تم تسجيل الدخول بنجاح.",loginError:"خطأ في تسجيل الدخول: ",waiting:"حسابك بانتظار موافقة المسؤول.",recordMissing:"لم يتم العثور على سجل الطالب.",programUnavailable:"البرنامج المحدد غير متاح.",yearUnassigned:"لم يتم تحديد سنتك الدراسية بعد. يرجى التواصل مع المسؤول.",dashboardError:"خطأ في لوحة الطالب: ",loggedOut:"تم تسجيل الخروج بنجاح.",logoutError:"خطأ في تسجيل الخروج: ",notProvided:"لم تتم الإضافة بعد.",noAttendance:"لا يوجد سجل حضور بعد.",noPending:"لا توجد طلبات معلّقة حالياً.",noApproved:"لا يوجد طلاب مقبولون بعد.",loadError:"تعذر تحميل الطلاب: ",assignYear:"تحديد السنة وقبول الطالب",updateYear:"تحديث سنة الطالب",saveAttendance:"حفظ الحضور",attendancePlaceholder:"أدخل سجل الحضور",name:"الاسم: ",email:"البريد: ",assigned:"السنة المحددة: ",notAssigned:"غير محددة",approvedFor:"تم قبول الطالب للسنة ",assignError:"تعذر الحفظ: ",studentApproved:"تم قبول الطالب.",yearUpdated:"تم تحديث سنة الطالب.",attendanceSaved:"تم حفظ سجل الحضور.",adminRequired:"يجب تسجيل الدخول كمسؤول.",loaded:"تم تحميل بيانات السنة ",saved:"تم حفظ بيانات السنة ",saveError:"خطأ في الحفظ: ",loadAcademicError:"خطأ في تحميل البيانات: ",year:"السنة "
+},
+en:{
+brand:"Student Portal",eyebrow:"A space for learning, research and knowledge",heroTitle:"Your academic journey<br>begins here",heroText:"Your academic gateway to study information and learning materials, all in one place.",visualFoot:"A digital learning portal<br>Learn • Explore • Grow in knowledge",welcomeBack:"WELCOME BACK",loginTitle:"Sign in",loginSubtitle:"Enter your account details to continue to your portal.",emailLabel:"Email address",passwordLabel:"Password",loginButton:"Sign in to your account →",forgot:"Forgot password?",createAccount:"Create student account",registerTitle:"New student registration",registerNote:"Your account will be activated after administrator approval.",fullName:"Full name",programLabel:"Programme",registerButton:"Submit registration request",backToLogin:"Back to sign in",adminPortal:"PORTAL ADMINISTRATION",adminDashboard:"Administrator dashboard",adminSubtitle:"Manage student requests and academic information",logout:"Log out",pendingTitle:"Pending student approvals",approvedTitle:"Approved students",manageAcademic:"Manage academic information",academicYear:"Academic year",timetable:"Timetable",credits:"Credit hours",books:"Books and references",professors:"Professors",lessons:"Lessons and materials",saveAcademic:"Save academic information",studentDashboard:"Student dashboard",studentSpace:"STUDENT SPACE",studentSubtitle:"Your programme information and study materials",welcomeStudentLabel:"Welcome to your portal",programName:"PhD in Islamic Studies – Tafseer",duration:"Programme duration",threeYears:"Three years",assignedYear:"Assigned academic year",approvalStatus:"Approval status",approved:"Approved",studyMaterials:"Study materials",year1Access:"Access your Year 1 study materials here.",downloadPdf:"Open Year 1 Tafseer PDF ↗",attendance:"Attendance",academicNote:"Academic information shown here is based on details entered by the portal administrator.",footerBrand:"Student Portal",footerLine:"Learn • Study • Achieve",
+fillFields:"Please fill in all fields.",passwordShort:"Password must contain at least 6 characters.",registerSuccess:"Registration successful. Please wait for administrator approval.",registerError:"Registration error: ",enterEmail:"Enter your email address first.",resetSent:"Password reset email sent.",resetError:"Password reset error: ",enterLogin:"Enter your email and password.",loginSuccess:"Login successful.",loginError:"Login error: ",waiting:"Your account is waiting for administrator approval.",recordMissing:"Student record not found.",programUnavailable:"The selected programme is unavailable.",yearUnassigned:"Your academic year has not been assigned. Contact the administrator.",dashboardError:"Dashboard error: ",loggedOut:"You have logged out successfully.",logoutError:"Logout error: ",notProvided:"Not yet provided.",noAttendance:"No attendance record yet.",noPending:"No pending student approvals.",noApproved:"No approved students yet.",loadError:"Could not load students: ",assignYear:"Assign year and approve",updateYear:"Update student year",saveAttendance:"Save attendance",attendancePlaceholder:"Enter attendance record",name:"Name: ",email:"Email: ",assigned:"Assigned year: ",notAssigned:"Not assigned",approvedFor:" approved for Year ",assignError:"Could not save: ",studentApproved:"Student approved.",yearUpdated:"Student year updated.",attendanceSaved:"Attendance saved.",adminRequired:"Admin access required.",loaded:"Year ",saved:"Year ",saveError:"Save error: ",loadAcademicError:"Load error: ",year:"Year "
 }
-function showAccount(){$("account").hidden=false}
-function hideAccount(){$("account").hidden=true}
-function makeCard(){
-const d=document.createElement("div");
-d.className="card";
-return d;
+};
+function tr(key){return translations[currentLanguage][key]||translations.en[key]||key}
+function setLanguage(lang){
+currentLanguage=lang;
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+const key=el.getAttribute("data-i18n"),value=tr(key);
+if(key==="heroTitle"||key==="visualFoot")el.innerHTML=value;else el.textContent=value;
+});
+$("languageButton").textContent=lang==="ar"?"English":"العربية";
+$("loginEmail").placeholder=lang==="ar"?"name@example.com":"name@example.com";
+$("loginPassword").placeholder="••••••••";
+$("studentName").placeholder=tr("fullName");
+$("studentEmail").placeholder="name@example.com";
+$("studentPassword").placeholder=lang==="ar"?"6 أحرف على الأقل":"At least 6 characters";
 }
-function addText(parent,text){
-const p=document.createElement("p");
-p.textContent=text;
-parent.appendChild(p);
-}
+function toggleLanguage(){setLanguage(currentLanguage==="ar"?"en":"ar")}
+function message(text,success=false){$("loginMessage").textContent=text;$("loginMessage").className="message"+(success?" success":"")}
+function hidePanels(){$("adminPanel").hidden=true;$("studentDashboard").hidden=true}
+function showAccount(){$("accountView").hidden=false}
+function hideAccount(){$("accountView").hidden=true}
+function toggleRegistration(){$("registrationBox").hidden=!$("registrationBox").hidden;message("");}
+function makeCard(){const d=document.createElement("div");d.className="admin-card";return d}
+function addText(parent,text){const p=document.createElement("p");p.textContent=text;parent.appendChild(p)}
+function addButton(parent,label,handler){const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=handler;parent.appendChild(b);return b}
 
 async function registerStudent(){
-const name=$("studentName").value.trim();
-const email=$("studentEmail").value.trim();
-const password=$("studentPassword").value;
-if(!name||!email||!password){message("Please fill in all fields.");return}
-if(password.length<6){message("Password must contain at least 6 characters.");return}
+const name=$("studentName").value.trim(),email=$("studentEmail").value.trim(),password=$("studentPassword").value;
+if(!name||!email||!password){message(tr("fillFields"));return}
+if(password.length<6){message(tr("passwordShort"));return}
 try{
 const result=await createUserWithEmailAndPassword(auth,email,password);
-await setDoc(doc(db,"users",result.user.uid),{
-name,email,role:"student",approved:false,course:"phd-tafseer"
-});
-await signOut(auth);
-$("studentPassword").value="";
-message("Registration successful. Wait for admin approval.");
-}catch(e){message("Registration error: "+e.message)}
+await setDoc(doc(db,"users",result.user.uid),{name,email,role:"student",approved:false,course:"phd-tafseer"});
+await signOut(auth);$("studentPassword").value="";message(tr("registerSuccess"),true);
+}catch(e){message(tr("registerError")+e.message)}
 }
-
 async function resetPassword(){
 const email=$("loginEmail").value.trim()||$("studentEmail").value.trim();
-if(!email){message("Enter your email first.");return}
-try{
-await sendPasswordResetEmail(auth,email);
-message("Password reset email sent.");
-}catch(e){message("Password reset error: "+e.message)}
+if(!email){message(tr("enterEmail"));return}
+try{await sendPasswordResetEmail(auth,email);message(tr("resetSent"),true)}
+catch(e){message(tr("resetError")+e.message)}
 }
-
 async function showAdminPanel(){
 if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
 hidePanels();hideAccount();$("adminPanel").hidden=false;
-const pending=$("pendingStudents"),approved=$("approvedStudents");
-pending.replaceChildren();approved.replaceChildren();
-
+const pending=$("pendingStudents"),approved=$("approvedStudents");pending.replaceChildren();approved.replaceChildren();
 try{
-const snapshot=await getDocs(collection(db,"users"));
-let pc=0,ac=0;
+const snapshot=await getDocs(collection(db,"users"));let pc=0,ac=0;
 snapshot.forEach(s=>{
-const student=s.data();
-if(student.role!=="student")return;
-const card=makeCard();
-addText(card,"Name: "+(student.name||""));
-addText(card,"Email: "+(student.email||""));
-
+const student=s.data();if(student.role!=="student")return;
+const card=makeCard();addText(card,tr("name")+(student.name||""));addText(card,tr("email")+(student.email||""));
 if(student.approved!==true){
-pc++;
-const select=document.createElement("select");
-["1","2","3"].forEach(y=>{
-const o=document.createElement("option");
-o.value=y;o.textContent="Assign Year "+y;select.appendChild(o);
-});
-const button=document.createElement("button");
-button.textContent="Assign Year and Approve";
-button.onclick=async()=>{
+pc++;const select=document.createElement("select");
+["1","2","3"].forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=tr("year")+y;select.appendChild(o)});
+const button=addButton(card,tr("assignYear"),async()=>{
 button.disabled=true;
-try{
-await updateDoc(doc(db,"users",s.id),{approved:true,year:select.value});
-card.replaceChildren();
-addText(card,(student.name||"Student")+" approved for Year "+select.value);
-}catch(e){button.disabled=false;alert(e.message)}
-};
+try{await updateDoc(doc(db,"users",s.id),{approved:true,year:select.value});card.replaceChildren();addText(card,(student.name||"Student")+tr("approvedFor")+select.value); }
+catch(e){button.disabled=false;alert(tr("assignError")+e.message)}
+});
 card.append(select,button);pending.appendChild(card);
 }else{
-ac++;
-addText(card,"Assigned year: "+(student.year||"Not assigned"));
+ac++;addText(card,tr("assigned")+(student.year||tr("notAssigned")));
 const select=document.createElement("select");
-["1","2","3"].forEach(y=>{
-const o=document.createElement("option");
-o.value=y;o.textContent="Year "+y;
-if(student.year===y)o.selected=true;
-select.appendChild(o);
-});
-const update=document.createElement("button");
-update.textContent="Update Student Year";
-update.onclick=async()=>{
-try{
-await updateDoc(doc(db,"users",s.id),{year:select.value});
-alert("Student year updated.");
-}catch(e){alert(e.message)}
-};
-
-const attendance=document.createElement("textarea");
-attendance.placeholder="Enter attendance record";
-attendance.value=student.attendance||"";
-const save=document.createElement("button");
-save.textContent="Save Attendance";
-save.onclick=async()=>{
-try{
-await updateDoc(doc(db,"users",s.id),{attendance:attendance.value});
-alert("Attendance saved.");
-}catch(e){alert(e.message)}
-};
-card.append(select,update,attendance,save);
-approved.appendChild(card);
+["1","2","3"].forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=tr("year")+y;if(student.year===y)o.selected=true;select.appendChild(o)});
+addButton(card,tr("updateYear"),async()=>{try{await updateDoc(doc(db,"users",s.id),{year:select.value});alert(tr("yearUpdated"))}catch(e){alert(e.message)}});
+const attendance=document.createElement("textarea");attendance.placeholder=tr("attendancePlaceholder");attendance.value=student.attendance||"";
+addButton(card,tr("saveAttendance"),async()=>{try{await updateDoc(doc(db,"users",s.id),{attendance:attendance.value});alert(tr("attendanceSaved"))}catch(e){alert(e.message)}});
+card.append(select,attendance);approved.appendChild(card);
 }
 });
-if(!pc)addText(pending,"No pending student approvals.");
-if(!ac)addText(approved,"No approved students yet.");
-}catch(e){addText(pending,"Could not load students: "+e.message)}
+if(!pc)addText(pending,tr("noPending"));if(!ac)addText(approved,tr("noApproved"));
+}catch(e){addText(pending,tr("loadError")+e.message)}
 }
-
 async function loadAcademicInfo(){
 const year=$("editYear").value;
-try{
-const snap=await getDoc(doc(db,"academicYears",year));
-const d=snap.exists()?snap.data():{};
-$("editTimetable").value=d.timetable||"";
-$("editCredits").value=d.credits||"";
-$("editBooks").value=d.books||"";
-$("editProfessors").value=d.professors||"";
-$("editLessons").value=d.lessons||"";
-$("academicMessage").textContent="Year "+year+" loaded.";
-}catch(e){$("academicMessage").textContent="Load error: "+e.message}
+try{const snap=await getDoc(doc(db,"academicYears",year));const d=snap.exists()?snap.data():{};
+$("editTimetable").value=d.timetable||"";$("editCredits").value=d.credits||"";$("editBooks").value=d.books||"";$("editProfessors").value=d.professors||"";$("editLessons").value=d.lessons||"";
+$("academicMessage").textContent=tr("loaded")+year+"."}
+catch(e){$("academicMessage").textContent=tr("loadAcademicError")+e.message}
 }
-
 async function saveAcademicInfo(){
-if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
-$("academicMessage").textContent="Admin access required.";return;
-}
+if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){$("academicMessage").textContent=tr("adminRequired");return}
 const year=$("editYear").value;
-try{
-await setDoc(doc(db,"academicYears",year),{
-timetable:$("editTimetable").value,
-credits:$("editCredits").value,
-books:$("editBooks").value,
-professors:$("editProfessors").value,
-lessons:$("editLessons").value,
-updatedAt:new Date().toISOString()
-});
-$("academicMessage").textContent="Year "+year+" information saved.";
-}catch(e){$("academicMessage").textContent="Save error: "+e.message}
+try{await setDoc(doc(db,"academicYears",year),{timetable:$("editTimetable").value,credits:$("editCredits").value,books:$("editBooks").value,professors:$("editProfessors").value,lessons:$("editLessons").value,updatedAt:new Date().toISOString()});
+$("academicMessage").textContent=tr("saved")+year+"."}
+catch(e){$("academicMessage").textContent=tr("saveError")+e.message}
 }
-
 async function showStudentDashboard(user){
 hidePanels();hideAccount();
 try{
 const snap=await getDoc(doc(db,"users",user.uid));
-if(!snap.exists()){showAccount();message("Student record not found.");return}
+if(!snap.exists()){showAccount();message(tr("recordMissing"));return}
 const student=snap.data();
-if(student.approved!==true){
-await signOut(auth);showAccount();message("Your account is waiting for approval.");return;
+if(student.approved!==true){await signOut(auth);showAccount();message(tr("waiting"));return}
+if(student.course!=="phd-tafseer"){await signOut(auth);showAccount();message(tr("programUnavailable"));return}
+if(!["1","2","3"].includes(student.year)){await signOut(auth);showAccount();message(tr("yearUnassigned"));return}
+$("welcomeStudent").textContent=(currentLanguage==="ar"?"مرحباً، ":"Welcome, ")+(student.name||"");
+$("studentYear").textContent=tr("year")+student.year;
+$("yearHeading").textContent=(currentLanguage==="ar"?"المعلومات الأكاديمية — السنة ":"Academic information — Year ")+student.year;
+$("studentAttendance").textContent=student.attendance||tr("noAttendance");
+$("year1Materials").hidden=student.year!=="1";
+const academic=await getDoc(doc(db,"academicYears",student.year));const d=academic.exists()?academic.data():{};
+$("studentTimetable").textContent=d.timetable||tr("notProvided");$("studentCredits").textContent=d.credits||tr("notProvided");$("studentBooks").textContent=d.books||tr("notProvided");$("studentProfessors").textContent=d.professors||tr("notProvided");$("studentLessons").textContent=d.lessons||tr("notProvided");
+$("studentDashboard").hidden=false;message(tr("loginSuccess"),true);
+}catch(e){showAccount();message(tr("dashboardError")+e.message)}
 }
-if(student.course!=="phd-tafseer"){
-await signOut(auth);showAccount();message("Your selected program is unavailable.");return;
-}
-if(!["1","2","3"].includes(student.year)){
-await signOut(auth);showAccount();message("Your academic year has not been assigned. Contact admin.");return;
-}
-$("welcomeStudent").textContent="Welcome, "+student.name;
-$("studentYear").textContent="Your assigned academic year: Year "+student.year;
-$("yearHeading").textContent="Your Academic Information — Year "+student.year;
-$("studentAttendance").textContent=student.attendance||"No attendance record yet.";
-$("year1Materials").hidden=(student.year!=="1");
-
-const academic=await getDoc(doc(db,"academicYears",student.year));
-const d=academic.exists()?academic.data():{};
-$("studentTimetable").textContent=d.timetable||"Not yet provided.";
-$("studentCredits").textContent=d.credits||"Not yet provided.";
-$("studentBooks").textContent=d.books||"Not yet provided.";
-$("studentProfessors").textContent=d.professors||"Not yet provided.";
-$("studentLessons").textContent=d.lessons||"Not yet provided.";
-$("studentDashboard").hidden=false;
-message("Student login successful.");
-}catch(e){showAccount();message("Dashboard error: "+e.message)}
-}
-
 async function loginStudent(){
-const email=$("loginEmail").value.trim();
-const password=$("loginPassword").value;
-if(!email||!password){message("Enter your email and password.");return}
-try{
-const result=await signInWithEmailAndPassword(auth,email,password);
-if(result.user.uid===ADMIN_UID){
-message("Admin login successful.");
-await showAdminPanel();await loadAcademicInfo();
-}else{await showStudentDashboard(result.user)}
-}catch(e){message("Login error: "+e.message)}
+const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+if(!email||!password){message(tr("enterLogin"));return}
+try{const result=await signInWithEmailAndPassword(auth,email,password);
+if(result.user.uid===ADMIN_UID){message(tr("loginSuccess"),true);await showAdminPanel();await loadAcademicInfo()}
+else{await showStudentDashboard(result.user)}}
+catch(e){message(tr("loginError")+e.message)}
 }
-
 async function logout(){
-try{
-await signOut(auth);hidePanels();showAccount();
-$("loginPassword").value="";
-message("You have logged out successfully.");
-}catch(e){message("Logout error: "+e.message)}
+try{await signOut(auth);hidePanels();showAccount();$("loginPassword").value="";message(tr("loggedOut"),true)}
+catch(e){message(tr("logoutError")+e.message)}
 }
-
-window.registerStudent=registerStudent;
-window.loginStudent=loginStudent;
-window.resetPassword=resetPassword;
-window.logout=logout;
-window.saveAcademicInfo=saveAcademicInfo;
-
+window.toggleLanguage=toggleLanguage;window.toggleRegistration=toggleRegistration;window.registerStudent=registerStudent;window.loginStudent=loginStudent;window.resetPassword=resetPassword;window.logout=logout;window.saveAcademicInfo=saveAcademicInfo;
 $("editYear").addEventListener("change",loadAcademicInfo);
-
+setLanguage("ar");
 onAuthStateChanged(auth,async user=>{
-hidePanels();showAccount();
-if(!user)return;
-if(user.uid===ADMIN_UID){
-await showAdminPanel();await loadAcademicInfo();
-}else{await showStudentDashboard(user)}
+hidePanels();
+if(!user){showAccount();return}
+if(user.uid===ADMIN_UID){await showAdminPanel();await loadAcademicInfo()}
+else{await showStudentDashboard(user)}
 });
-
-console.log("Student Portal initialized.");
 </script>
 </body>
 </html>
