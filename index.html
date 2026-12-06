@@ -107,8 +107,9 @@ textarea{min-height:95px;resize:vertical;line-height:1.6}
 .course-meta{font:12px/1.8 Arial,sans-serif;color:var(--muted)}
 .material-line{padding:9px 0;border-bottom:1px solid #eee9dc;font:13px/1.7 Arial,sans-serif;overflow-wrap:anywhere}
 .material-line:last-child{border-bottom:0}
-.material-line a{color:#27664d;text-decoration:underline;font-weight:bold}
+.material-line a{color:#27664d;text-decoration:underline;font-weight:bold;overflow-wrap:anywhere}
 .material-line a:hover{color:#9b783b}
+.material-line a:focus{outline:2px solid var(--gold);outline-offset:3px}
 .empty{color:var(--muted);font:13px/1.8 Arial,sans-serif}
 .admin-student-card{display:flex;flex-direction:column;gap:9px}
 .admin-student-card p{margin:0}
@@ -213,7 +214,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyCn9OhEgrrzJE3jUEC2_ir5he1sbW3DQJ4",
+ apiKey:"AIzaSyCn9OhEgrrzJE3jUEC2_ir5he1sbW3DQ4",
  authDomain:"student-portal-new-c8feb.firebaseapp.com",
  projectId:"student-portal-new-c8feb",
  storageBucket:"student-portal-new-c8feb.firebasestorage.app",
@@ -354,7 +355,7 @@ function buildEditorFields(savedValues={}){
   if(key==="courses")area.placeholder=language==="ar"?"4730 | اسم المقرر | 3 | الفصل الأول":"4730 | Course title | 3 Credits | Semester 1";
   if(key==="books"||key==="lessons")area.placeholder=language==="ar"?"اسم الكتاب أو الدرس | https://example.com/file.pdf":"Book or lesson title | https://example.com/file.pdf";
   wrapper.append(label,area);holder.appendChild(wrapper);
- });
+ }
 }
 function setLanguage(lang){
  const oldValues={};
@@ -386,24 +387,89 @@ function academicCollectionRef(course,year){
  return course==="phd-tafseer"?doc(db,"academicYears",String(year)):doc(db,"programAcademic",course+"_"+year);
 }
 function safeHttpUrl(value){
- try{const url=new URL(value);if(url.protocol==="https:"||url.protocol==="http:")return url.href}catch(e){}
+ try{
+  const url=new URL(value);
+  if(url.protocol==="https:"||url.protocol==="http:")return url.href;
+ }catch(e){}
  return null;
 }
+
+/* UPDATED BOOK AND MATERIAL LINK DISPLAY */
 function addLinkedText(parent,text){
- const lines=String(text||"").split(/\r?\n/);
+ const lines=String(text||"")
+  .split(/\r?\n/)
+  .map(line=>line.trim())
+  .filter(Boolean);
+
+ let pendingTitle=null;
+ let pendingElement=null;
+
  lines.forEach(line=>{
-  const item=document.createElement("div");item.className="material-line";
   const separator=line.lastIndexOf("|");
+
+  // Format 1: Book title | https://example.com/book
   if(separator>=0){
-   const label=line.slice(0,separator).trim(),possibleUrl=line.slice(separator+1).trim();
-   const safeUrl=safeHttpUrl(possibleUrl);
+   const label=line.slice(0,separator).trim();
+   const url=line.slice(separator+1).trim();
+   const safeUrl=safeHttpUrl(url);
+
+   const item=document.createElement("div");
+   item.className="material-line";
+
    if(safeUrl){
-    const a=document.createElement("a");a.href=safeUrl;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label||safeUrl;item.appendChild(a);
-   }else item.textContent=line;
-  }else item.textContent=line;
-  if(line.trim())parent.appendChild(item);
+    const link=document.createElement("a");
+    link.href=safeUrl;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent=label||"Open / Read / Download";
+    item.appendChild(link);
+   }else{
+    item.textContent=line;
+   }
+
+   parent.appendChild(item);
+   pendingTitle=null;
+   pendingElement=null;
+   return;
+  }
+
+  // Format 2: URL on a separate line below the book title
+  const safeUrl=safeHttpUrl(line);
+
+  if(safeUrl){
+   const item=document.createElement("div");
+   item.className="material-line";
+
+   const link=document.createElement("a");
+   link.href=safeUrl;
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+   link.textContent=pendingTitle||"Open / Read / Download";
+
+   if(pendingElement){
+    pendingElement.appendChild(document.createTextNode(" — "));
+    pendingElement.appendChild(link);
+   }else{
+    item.appendChild(link);
+    parent.appendChild(item);
+   }
+
+   pendingTitle=null;
+   pendingElement=null;
+   return;
+  }
+
+  // Ordinary text, such as a book title or access notice
+  const item=document.createElement("div");
+  item.className="material-line";
+  item.textContent=line;
+  parent.appendChild(item);
+
+  pendingTitle=line;
+  pendingElement=item;
  });
 }
+
 function addMaterialCard(parent,title,value){
  const card=makeCard(),heading=document.createElement("h3");heading.textContent=title;card.appendChild(heading);
  if(String(value||"").trim())addLinkedText(card,value);
