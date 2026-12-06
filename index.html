@@ -9,238 +9,103 @@
 
 <style>
 :root{
-  --green:#102c25;
-  --green2:#194638;
-  --green3:#28634d;
-  --gold:#c5a15b;
-  --gold-light:#ead8a8;
-  --cream:#f8f5ec;
-  --paper:#fffdf8;
-  --ink:#26372f;
-  --muted:#78857d;
-  --line:#e9e2d2;
-  --shadow:0 14px 40px rgba(16,44,37,.09);
+  --green:#102c25;--green2:#194638;--green3:#28634d;
+  --gold:#c5a15b;--gold-light:#ead8a8;--cream:#f8f5ec;
+  --paper:#fffdf8;--ink:#26372f;--muted:#78857d;
+  --line:#e9e2d2;--shadow:0 14px 40px rgba(16,44,37,.09)
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  background:
-    radial-gradient(circle at 10% 10%,rgba(197,161,91,.08),transparent 28%),
-    radial-gradient(circle at 90% 80%,rgba(25,70,56,.06),transparent 30%),
-    var(--cream);
-  color:var(--ink);
-  font-family:Georgia,"Times New Roman",serif;
+ margin:0;
+ background:radial-gradient(circle at 10% 10%,rgba(197,161,91,.08),transparent 28%),radial-gradient(circle at 90% 80%,rgba(25,70,56,.06),transparent 30%),var(--cream);
+ color:var(--ink);font-family:Georgia,"Times New Roman",serif
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0}
 [hidden]{display:none!important}
 a{color:var(--green3)}
 header{
-  background:linear-gradient(120deg,#0c241e,#173e30 65%,#102c25);
-  color:white;
-  padding:16px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  border-bottom:3px solid var(--gold);
-  position:relative;
-  overflow:hidden;
+ background:linear-gradient(120deg,#0c241e,#173e30 65%,#102c25);
+ color:white;padding:16px 5%;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;border-bottom:3px solid var(--gold);
+ position:relative;overflow:hidden
 }
 header:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  opacity:.12;
-  background-image:
-    repeating-linear-gradient(45deg,transparent 0 17px,var(--gold) 18px 19px,transparent 20px 36px),
-    repeating-linear-gradient(-45deg,transparent 0 17px,var(--gold) 18px 19px,transparent 20px 36px);
-  mask-image:linear-gradient(90deg,black,transparent 65%);
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;
+ background-image:repeating-linear-gradient(45deg,transparent 0 17px,var(--gold) 18px 19px,transparent 20px 36px),repeating-linear-gradient(-45deg,transparent 0 17px,var(--gold) 18px 19px,transparent 20px 36px);
+ mask-image:linear-gradient(90deg,black,transparent 65%)
 }
 .brand-wrap{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
 .brand-mark{
-  width:48px;height:48px;flex:none;
-  display:grid;place-items:center;
-  border:1px solid var(--gold);
-  border-radius:50%;
-  color:var(--gold-light);
-  font-size:25px;
-  background:#ffffff0b;
-  box-shadow:inset 0 0 0 4px #ffffff08;
+ width:48px;height:48px;flex:none;display:grid;place-items:center;
+ border:1px solid var(--gold);border-radius:50%;color:var(--gold-light);
+ font-size:25px;background:#ffffff0b;box-shadow:inset 0 0 0 4px #ffffff08
 }
 .brand{font-size:21px;font-weight:bold;letter-spacing:1.5px}
-.brand small{
-  display:block;color:var(--gold-light);
-  font:10px Arial,sans-serif;letter-spacing:2px;margin-top:5px
-}
-.lang{
-  position:relative;z-index:1;
-  background:transparent;color:var(--gold-light);
-  border:1px solid var(--gold);
-  padding:10px 16px;border-radius:30px;
-  font-weight:bold
-}
+.brand small{display:block;color:var(--gold-light);font:10px Arial,sans-serif;letter-spacing:2px;margin-top:5px}
+.lang{position:relative;z-index:1;background:transparent;color:var(--gold-light);border:1px solid var(--gold);padding:10px 16px;border-radius:30px;font-weight:bold}
 .lang:hover{background:var(--gold);color:var(--green)}
 main{max-width:1180px;margin:35px auto;padding:0 17px}
-.panel,.dashboard{
-  background:var(--paper);
-  border:1px solid var(--line);
-  border-radius:20px;
-  box-shadow:var(--shadow);
-  overflow:hidden;
-}
+.panel,.dashboard{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
 .login-layout{display:grid;grid-template-columns:1fr 1fr}
 .welcome{
-  background:
-    radial-gradient(circle at 80% 20%,#ffffff12,transparent 25%),
-    linear-gradient(145deg,#173e30,#0b241d);
-  color:white;padding:48px 42px;
-  display:flex;flex-direction:column;justify-content:center;
-  min-height:530px;position:relative;overflow:hidden
+ background:radial-gradient(circle at 80% 20%,#ffffff12,transparent 25%),linear-gradient(145deg,#173e30,#0b241d);
+ color:white;padding:48px 42px;display:flex;flex-direction:column;justify-content:center;
+ min-height:530px;position:relative;overflow:hidden
 }
-.welcome:before,.welcome:after{
-  content:"";position:absolute;
-  width:220px;height:220px;
-  border:1px solid #c5a15b55;
-  transform:rotate(45deg);
-  pointer-events:none
-}
+.welcome:before,.welcome:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #c5a15b55;transform:rotate(45deg);pointer-events:none}
 .welcome:before{right:-105px;top:35px;box-shadow:0 0 0 13px #c5a15b0b,0 0 0 27px #c5a15b0b}
 .welcome:after{left:-150px;bottom:-155px;box-shadow:0 0 0 13px #c5a15b0b,0 0 0 27px #c5a15b0b}
-.kicker{
-  color:var(--gold-light);font:11px Arial,sans-serif;
-  letter-spacing:3px;text-transform:uppercase
-}
-.welcome h1{
-  font-size:clamp(30px,4vw,44px);
-  line-height:1.3;margin:20px 0 14px;
-  color:#fff;font-weight:normal
-}
+.kicker{color:var(--gold-light);font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
+.welcome h1{font-size:clamp(30px,4vw,44px);line-height:1.3;margin:20px 0 14px;color:#fff;font-weight:normal}
 .welcome p{color:#d7e0d9;line-height:1.9;font:14px/2 Arial,sans-serif;max-width:430px}
-.welcome-ornament{
-  color:var(--gold);font-size:30px;margin-top:22px;
-  letter-spacing:9px;opacity:.9
-}
+.welcome-ornament{color:var(--gold);font-size:30px;margin-top:22px;letter-spacing:9px;opacity:.9}
 .auth{padding:38px}
 .auth h2{font-size:27px}
 h2{color:var(--green);margin:5px 0 12px}
 h3{color:var(--green)}
 .auth>p{font:13px/1.7 Arial,sans-serif;color:var(--muted)}
 .field{margin:15px 0}
-label{
-  display:block;font: bold 12px Arial,sans-serif;
-  margin-bottom:8px;color:var(--green)
-}
+label{display:block;font:bold 12px Arial,sans-serif;margin-bottom:8px;color:var(--green)}
 input,select,textarea{
-  width:100%;padding:13px 14px;
-  border:1px solid #dedaca;border-radius:9px;
-  background:#fffefa;color:var(--ink);
-  font:14px Arial,sans-serif;
-  outline:none;transition:.2s
+ width:100%;padding:13px 14px;border:1px solid #dedaca;border-radius:9px;
+ background:#fffefa;color:var(--ink);font:14px Arial,sans-serif;outline:none;transition:.2s
 }
-input:focus,select:focus,textarea:focus{
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px #c5a15b20
-}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c5a15b20}
 textarea{min-height:95px;resize:vertical;line-height:1.6}
-.primary{
-  background:linear-gradient(120deg,#b18b46,#d4b875);
-  color:#142d24;padding:13px 19px;border-radius:9px;
-  font:bold 13px Arial,sans-serif;
-  box-shadow:0 5px 14px #b18b4625;
-  transition:.2s
-}
+.primary{background:linear-gradient(120deg,#b18b46,#d4b875);color:#142d24;padding:13px 19px;border-radius:9px;font:bold 13px Arial,sans-serif;box-shadow:0 5px 14px #b18b4625;transition:.2s}
 .primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .full{width:100%;margin-top:10px}
-.secondary{
-  background:#edf2eb;color:var(--green);
-  border:1px solid #dce6da;padding:10px 13px;
-  border-radius:8px;margin:4px;font: bold 12px Arial,sans-serif
-}
+.secondary{background:#edf2eb;color:var(--green);border:1px solid #dce6da;padding:10px 13px;border-radius:8px;margin:4px;font:bold 12px Arial,sans-serif}
 .secondary:hover{background:#e1eadf}
 .link{background:none;color:var(--green3);padding:10px 4px;font:13px Arial,sans-serif}
-.message{
-  min-height:24px;color:#a14b38;
-  font:13px/1.6 Arial,sans-serif;overflow-wrap:anywhere
-}
+.message{min-height:24px;color:#a14b38;font:13px/1.6 Arial,sans-serif;overflow-wrap:anywhere}
 .success{color:#23754e}
 .links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px}
 .dashboard{padding:28px}
-.dash-top{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;flex-wrap:wrap;
-  border-bottom:1px solid var(--line);
-  padding-bottom:18px;margin-bottom:22px
-}
-.dash-top small{
-  color:#a17d3c;font:bold 10px Arial,sans-serif;
-  letter-spacing:2px
-}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.dash-top small{color:#a17d3c;font:bold 10px Arial,sans-serif;letter-spacing:2px}
 .dash-top h1{color:var(--green);margin:6px 0;font-size:27px}
-.logout{
-  background:#f3eee2;color:var(--green);
-  border:1px solid var(--line);
-  padding:11px 16px;border-radius:8px;font:bold 12px Arial,sans-serif
-}
-.welcome-strip{
-  background:
-    radial-gradient(circle at 95% 15%,#ffffff14,transparent 23%),
-    linear-gradient(110deg,#102c25,#245740);
-  color:white;padding:25px;border-radius:14px;
-  margin-bottom:20px;border-inline-start:4px solid var(--gold);
-  position:relative;overflow:hidden
-}
-.welcome-strip:after{
-  content:"۞";position:absolute;right:22px;top:4px;
-  font-size:80px;color:#d9bd7a;opacity:.15
-}
+.logout{background:#f3eee2;color:var(--green);border:1px solid var(--line);padding:11px 16px;border-radius:8px;font:bold 12px Arial,sans-serif}
+.welcome-strip{background:radial-gradient(circle at 95% 15%,#ffffff14,transparent 23%),linear-gradient(110deg,#102c25,#245740);color:white;padding:25px;border-radius:14px;margin-bottom:20px;border-inline-start:4px solid var(--gold);position:relative;overflow:hidden}
+.welcome-strip:after{content:"۞";position:absolute;right:22px;top:4px;font-size:80px;color:#d9bd7a;opacity:.15}
 .welcome-strip h2{color:white;margin:8px 0;font-size:26px}
 .welcome-strip small{color:var(--gold-light);font:11px Arial,sans-serif;letter-spacing:1px}
 #studentProgram{color:#e5e9df;font:13px Arial,sans-serif}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
-  gap:14px
-}
-.card{
-  border:1px solid var(--line);border-radius:12px;
-  padding:17px;min-width:0;background:#fffefa;
-  box-shadow:0 5px 15px #102c2508
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0;background:#fffefa;box-shadow:0 5px 15px #102c2508}
 .card h3{font-size:15px;margin:0 0 11px}
-.card p{
-  white-space:pre-wrap;overflow-wrap:anywhere;
-  line-height:1.8;font:13px/1.8 Arial,sans-serif;
-  color:#53665c;margin:0
-}
-.section-title{
-  margin:29px 0 14px;
-  border-inline-start:4px solid var(--gold);
-  padding-inline-start:13px;color:var(--green);
-  font-size:20px
-}
-.admin-form{
-  background:#faf8f0;border:1px solid var(--line);
-  border-radius:13px;padding:20px;margin-top:20px
-}
+.card p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font:13px/1.8 Arial,sans-serif;color:#53665c;margin:0}
+.section-title{margin:29px 0 14px;border-inline-start:4px solid var(--gold);padding-inline-start:13px;color:var(--green);font-size:20px}
+.admin-form{background:#faf8f0;border:1px solid var(--line);border-radius:13px;padding:20px;margin-top:20px}
 .admin-form button{margin-top:12px}
-.course-card{
-  border:1px solid #e8dfc8;
-  border-top:4px solid var(--gold);
-  background:linear-gradient(160deg,#fffefa,#faf7ed)
-}
-.course-code{
-  font: bold 11px Arial,sans-serif;color:#9b783b;
-  letter-spacing:1px;margin-bottom:9px
-}
+.course-card{border:1px solid #e8dfc8;border-top:4px solid var(--gold);background:linear-gradient(160deg,#fffefa,#faf7ed)}
+.course-code{font:bold 11px Arial,sans-serif;color:#9b783b;letter-spacing:1px;margin-bottom:9px}
 .course-title{font-size:17px;font-weight:bold;color:var(--green);margin-bottom:10px}
 .course-meta{font:12px/1.8 Arial,sans-serif;color:var(--muted)}
-.material-line{
-  padding:9px 0;border-bottom:1px solid #eee9dc;
-  font:13px/1.7 Arial,sans-serif;overflow-wrap:anywhere
-}
+.material-line{padding:9px 0;border-bottom:1px solid #eee9dc;font:13px/1.7 Arial,sans-serif;overflow-wrap:anywhere}
 .material-line:last-child{border-bottom:0}
 .material-line a{color:#27664d;text-decoration:underline;font-weight:bold}
 .material-line a:hover{color:#9b783b}
@@ -250,160 +115,88 @@ textarea{min-height:95px;resize:vertical;line-height:1.6}
 .admin-student-card textarea{min-height:75px}
 .admin-student-card select{margin-top:5px}
 hr{border:0;border-top:1px solid var(--line);margin:21px 0}
-footer{
-  text-align:center;color:#8b9388;
-  padding:25px 12px;font:11px Arial,sans-serif;
-  letter-spacing:.3px
-}
+footer{text-align:center;color:#8b9388;padding:25px 12px;font:11px Arial,sans-serif;letter-spacing:.3px}
 [dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}
 [dir="rtl"] .welcome h1,[dir="rtl"] h2,[dir="rtl"] h3{font-family:Tahoma,Arial,sans-serif}
 @media(max-width:760px){
-  main{margin:20px auto}
-  .login-layout{grid-template-columns:1fr}
-  .welcome{min-height:290px;padding:30px 25px}
-  .welcome h1{font-size:31px}
-  .auth{padding:25px 21px}
-  .dashboard{padding:19px}
-  .dash-top h1{font-size:23px}
-  .section-title{font-size:18px}
+ main{margin:20px auto}.login-layout{grid-template-columns:1fr}
+ .welcome{min-height:290px;padding:30px 25px}.welcome h1{font-size:31px}
+ .auth{padding:25px 21px}.dashboard{padding:19px}
+ .dash-top h1{font-size:23px}.section-title{font-size:18px}
 }
 </style>
 </head>
 
 <body>
 <header>
-  <div class="brand-wrap">
-    <div class="brand-mark" aria-hidden="true">۞</div>
-    <div class="brand">
-      SIS UniPortal
-      <small id="brandSubtitle">ISLAMIC UNIVERSITY LEARNING PORTAL</small>
-    </div>
-  </div>
-  <button class="lang" id="languageButton" type="button">العربية</button>
+ <div class="brand-wrap">
+  <div class="brand-mark" aria-hidden="true">۞</div>
+  <div class="brand">SIS UniPortal<small id="brandSubtitle">ISLAMIC UNIVERSITY LEARNING PORTAL</small></div>
+ </div>
+ <button class="lang" id="languageButton" type="button">العربية</button>
 </header>
 
 <main>
 <section id="accountView" class="panel login-layout">
-  <div class="welcome">
-    <div class="kicker" id="welcomeKicker">LEARN • RESEARCH • GROW</div>
-    <h1 id="heroTitle">Knowledge is a journey. Begin yours here.</h1>
-    <p id="heroText">Your academic home for Islamic studies, courses, books, lessons and student information.</p>
-    <div class="welcome-ornament" aria-hidden="true">✦ ۞ ✦</div>
+ <div class="welcome">
+  <div class="kicker" id="welcomeKicker">LEARN • RESEARCH • GROW</div>
+  <h1 id="heroTitle">Knowledge is a journey. Begin yours here.</h1>
+  <p id="heroText">Your academic home for Islamic studies, courses, books, lessons and student information.</p>
+  <div class="welcome-ornament" aria-hidden="true">✦ ۞ ✦</div>
+ </div>
+ <div class="auth">
+  <h2 id="loginTitle">Student Login</h2>
+  <p id="loginSubtitle">Choose your programme and enter your account details.</p>
+  <div class="field"><label id="loginProgramLabel" for="loginProgram">Select programme</label><select id="loginProgram"></select></div>
+  <div class="field"><label id="emailLabel" for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com"></div>
+  <div class="field"><label id="passwordLabel" for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
+  <button class="primary full" type="button" id="loginButton">Sign in</button>
+  <div class="links">
+   <button class="link" type="button" id="forgotButton">Forgot password?</button>
+   <button class="link" type="button" id="createButton">Create student account</button>
   </div>
-
-  <div class="auth">
-    <h2 id="loginTitle">Student Login</h2>
-    <p id="loginSubtitle">Choose your programme and enter your account details.</p>
-
-    <div class="field">
-      <label id="loginProgramLabel" for="loginProgram">Select programme</label>
-      <select id="loginProgram"></select>
-    </div>
-    <div class="field">
-      <label id="emailLabel" for="loginEmail">Email address</label>
-      <input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com">
-    </div>
-    <div class="field">
-      <label id="passwordLabel" for="loginPassword">Password</label>
-      <input id="loginPassword" type="password" autocomplete="current-password">
-    </div>
-
-    <button class="primary full" type="button" id="loginButton">Sign in</button>
-    <div class="links">
-      <button class="link" type="button" id="forgotButton">Forgot password?</button>
-      <button class="link" type="button" id="createButton">Create student account</button>
-    </div>
-    <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
-
-    <div id="registrationBox" hidden>
-      <hr>
-      <h3 id="registerTitle">New student registration</h3>
-      <p id="registerNote">Your account will need administrator approval.</p>
-      <div class="field">
-        <label id="nameLabel" for="studentName">Full name</label>
-        <input id="studentName" autocomplete="name">
-      </div>
-      <div class="field">
-        <label id="registerEmailLabel" for="studentEmail">Email address</label>
-        <input id="studentEmail" type="email" autocomplete="email">
-      </div>
-      <div class="field">
-        <label id="registerPasswordLabel" for="studentPassword">Password</label>
-        <input id="studentPassword" type="password" autocomplete="new-password">
-      </div>
-      <div class="field">
-        <label id="registerProgramLabel" for="studentCourse">Choose programme</label>
-        <select id="studentCourse"></select>
-      </div>
-      <button class="primary full" type="button" id="registerButton">Submit registration</button>
-      <button class="link" type="button" id="backButton">Back to login</button>
-    </div>
+  <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+  <div id="registrationBox" hidden>
+   <hr><h3 id="registerTitle">New student registration</h3>
+   <p id="registerNote">Your account will need administrator approval.</p>
+   <div class="field"><label id="nameLabel" for="studentName">Full name</label><input id="studentName" autocomplete="name"></div>
+   <div class="field"><label id="registerEmailLabel" for="studentEmail">Email address</label><input id="studentEmail" type="email" autocomplete="email"></div>
+   <div class="field"><label id="registerPasswordLabel" for="studentPassword">Password</label><input id="studentPassword" type="password" autocomplete="new-password"></div>
+   <div class="field"><label id="registerProgramLabel" for="studentCourse">Choose programme</label><select id="studentCourse"></select></div>
+   <button class="primary full" type="button" id="registerButton">Submit registration</button>
+   <button class="link" type="button" id="backButton">Back to login</button>
   </div>
+ </div>
 </section>
 
 <section id="adminPanel" class="dashboard" hidden>
-  <div class="dash-top">
-    <div><small id="adminKicker">ADMINISTRATION</small><h1 id="adminTitle">Admin Dashboard</h1></div>
-    <button class="logout" id="adminLogout">Log out</button>
-  </div>
-
-  <h2 class="section-title" id="pendingTitle">Pending student approvals</h2>
-  <div id="pendingStudents" class="grid"></div>
-
-  <h2 class="section-title" id="approvedTitle">Approved students</h2>
-  <div id="approvedStudents" class="grid"></div>
-
-  <h2 class="section-title" id="manageTitle">Manage programme information</h2>
-  <p id="adminHelpText" class="empty">
-    Select a programme and academic year. Add one course per line.
-    Course format: Course code | Course title | Credits | Semester.
-    For books and lessons, use: Title | https://example.com/file.pdf.
-    Add workshops and class timings in the timetable section.
-  </p>
-
-  <div class="admin-form">
-    <div class="field">
-      <label id="adminProgramLabel" for="editProgram">Programme</label>
-      <select id="editProgram"></select>
-    </div>
-    <div class="field">
-      <label id="adminYearLabel" for="editYear">Academic year</label>
-      <select id="editYear">
-        <option value="1">Year 1</option>
-        <option value="2">Year 2</option>
-        <option value="3">Year 3</option>
-      </select>
-    </div>
-    <div id="editorFields"></div>
-    <button class="primary" type="button" id="saveButton">Save programme information</button>
-    <p id="academicMessage" class="message" role="status"></p>
-  </div>
+ <div class="dash-top"><div><small id="adminKicker">ADMINISTRATION</small><h1 id="adminTitle">Admin Dashboard</h1></div><button class="logout" id="adminLogout">Log out</button></div>
+ <h2 class="section-title" id="pendingTitle">Pending student approvals</h2>
+ <div id="pendingStudents" class="grid"></div>
+ <h2 class="section-title" id="approvedTitle">Approved students</h2>
+ <div id="approvedStudents" class="grid"></div>
+ <h2 class="section-title" id="manageTitle">Manage programme information</h2>
+ <p id="adminHelpText" class="empty">Select a programme and academic year. Add one course per line. Course format: Course code | Course title | Credits | Semester. For books and lessons, use: Title | https://example.com/file.pdf. Add workshops and class timings in the timetable section.</p>
+ <div class="admin-form">
+  <div class="field"><label id="adminProgramLabel" for="editProgram">Programme</label><select id="editProgram"></select></div>
+  <div class="field"><label id="adminYearLabel" for="editYear">Academic year</label><select id="editYear"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option></select></div>
+  <div id="editorFields"></div>
+  <button class="primary" type="button" id="saveButton">Save programme information</button>
+  <p id="academicMessage" class="message" role="status"></p>
+ </div>
 </section>
 
 <section id="studentDashboard" class="dashboard" hidden>
-  <div class="dash-top">
-    <div><small id="studentKicker">STUDENT SPACE</small><h1 id="studentTitle">Student Dashboard</h1></div>
-    <button class="logout" id="studentLogout">Log out</button>
-  </div>
-
-  <div class="welcome-strip">
-    <small id="welcomeLabel">Welcome to your portal</small>
-    <h2 id="welcomeStudent"></h2>
-    <div id="studentProgram"></div>
-  </div>
-
-  <div class="grid">
-    <div class="card"><h3 id="yearLabel">Academic year</h3><p id="studentYear"></p></div>
-    <div class="card"><h3 id="statusLabel">Account status</h3><p id="studentStatus">Approved</p></div>
-    <div class="card"><h3 id="attendanceLabel">Attendance</h3><p id="studentAttendance"></p></div>
-  </div>
-
-  <h2 class="section-title" id="coursesTitle">My Courses</h2>
-  <div id="studentCourses" class="grid"></div>
-
-  <h2 class="section-title" id="academicTitle">Learning materials and academic information</h2>
-  <div id="studentMaterials" class="grid"></div>
-  <p class="message" id="studentMessage"></p>
+ <div class="dash-top"><div><small id="studentKicker">STUDENT SPACE</small><h1 id="studentTitle">Student Dashboard</h1></div><button class="logout" id="studentLogout">Log out</button></div>
+ <div class="welcome-strip"><small id="welcomeLabel">Welcome to your portal</small><h2 id="welcomeStudent"></h2><div id="studentProgram"></div></div>
+ <div class="grid">
+  <div class="card"><h3 id="yearLabel">Academic year</h3><p id="studentYear"></p></div>
+  <div class="card"><h3 id="statusLabel">Account status</h3><p id="studentStatus">Approved</p></div>
+  <div class="card"><h3 id="attendanceLabel">Attendance</h3><p id="studentAttendance"></p></div>
+ </div>
+ <h2 class="section-title" id="coursesTitle">My Courses</h2><div id="studentCourses" class="grid"></div>
+ <h2 class="section-title" id="academicTitle">Learning materials and academic information</h2><div id="studentMaterials" class="grid"></div>
+ <p class="message" id="studentMessage"></p>
 </section>
 </main>
 
@@ -420,7 +213,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyCrhQ9I832oDatw4pdz1SFNKnmV71oT_uc",
+ apiKey:"AIzaSyCn9OhEgrrzJE3jUEC2_ir5he1sbW3DQJ4",
  authDomain:"student-portal-new-c8feb.firebaseapp.com",
  projectId:"student-portal-new-c8feb",
  storageBucket:"student-portal-new-c8feb.firebasestorage.app",
@@ -462,47 +255,39 @@ let currentStudent=null;
 
 const translations={
  en:{
-  loginTitle:"Student Login",
-  loginSubtitle:"Choose your programme and enter your account details.",
+  loginTitle:"Student Login",loginSubtitle:"Choose your programme and enter your account details.",
   loginProgramLabel:"Select programme",emailLabel:"Email address",passwordLabel:"Password",
   loginButton:"Sign in",forgotButton:"Forgot password?",createButton:"Create student account",
   registerTitle:"New student registration",registerNote:"Your account will need administrator approval.",
   nameLabel:"Full name",registerEmailLabel:"Email address",registerPasswordLabel:"Password",
   registerProgramLabel:"Choose programme",registerButton:"Submit registration",backButton:"Back to login",
-  adminTitle:"Admin Dashboard",pendingTitle:"Pending student approvals",
-  approvedTitle:"Approved students",manageTitle:"Manage programme information",
-  adminProgramLabel:"Programme",adminYearLabel:"Academic year",saveButton:"Save programme information",
-  studentTitle:"Student Dashboard",welcomeLabel:"Welcome to your portal",yearLabel:"Academic year",
-  statusLabel:"Account status",attendanceLabel:"Attendance",
-  academicTitle:"Learning materials and academic information",coursesTitle:"My Courses",
+  adminTitle:"Admin Dashboard",pendingTitle:"Pending student approvals",approvedTitle:"Approved students",
+  manageTitle:"Manage programme information",adminProgramLabel:"Programme",adminYearLabel:"Academic year",
+  saveButton:"Save programme information",studentTitle:"Student Dashboard",
+  welcomeLabel:"Welcome to your portal",yearLabel:"Academic year",statusLabel:"Account status",
+  attendanceLabel:"Attendance",academicTitle:"Learning materials and academic information",
+  coursesTitle:"My Courses",
   adminHelpText:"Select a programme and academic year. Add one course per line. Course format: Course code | Course title | Credits | Semester. For books and lessons, use: Title | https://example.com/file.pdf. Add workshops and class timings in the timetable section.",
-  noCourses:"No courses have been added yet.",
-  noInformation:"Not yet provided by the administrator.",
+  noCourses:"No courses have been added yet.",noInformation:"Not yet provided by the administrator.",
   noPending:"No pending students.",noApproved:"No approved students.",
   waitingApproval:"Your account is waiting for administrator approval.",
   yearMissing:"Your academic year has not been assigned. Contact the administrator.",
   programmeMismatch:"Please select the programme linked to your account.",
-  studentNotFound:"Student record not found.",
-  noAttendance:"No attendance record yet.",
+  studentNotFound:"Student record not found.",noAttendance:"No attendance record yet.",
   approve:"Approve and assign year",updateYear:"Update year",saveAttendance:"Save attendance",
   attendancePlaceholder:"Attendance record",assignedYear:"Assigned year",
-  name:"Name",email:"Email",programme:"Programme",year:"Year",
-  approved:"Approved",loggedOut:"You have logged out.",
-  passwordRequired:"Enter your email address first.",
-  resetSent:"Password reset email sent.",
-  fillFields:"Please fill in all fields.",
+  name:"Name",email:"Email",programme:"Programme",year:"Year",approved:"Approved",
+  loggedOut:"You have logged out.",passwordRequired:"Enter your email address first.",
+  resetSent:"Password reset email sent.",fillFields:"Please fill in all fields.",
   passwordLength:"Password must contain at least 6 characters.",
   registrationSent:"Registration submitted. Please wait for administrator approval.",
-  adminRequired:"Administrator access required.",
-  saved:"Programme information saved.",
-  loaded:"Programme information loaded.",
-  courseCode:"Course code",credits:"Credits",semester:"Semester",
-  attendanceSaved:"Attendance saved.",yearUpdated:"Student year updated.",
+  adminRequired:"Administrator access required.",saved:"Programme information saved.",
+  loaded:"Programme information loaded.",courseCode:"Course code",credits:"Credits",
+  semester:"Semester",attendanceSaved:"Attendance saved.",yearUpdated:"Student year updated.",
   footer:"© 2026 SIS UniPortal · Independent educational portal"
  },
  ar:{
-  loginTitle:"تسجيل دخول الطالب",
-  loginSubtitle:"اختر البرنامج وأدخل بيانات حسابك.",
+  loginTitle:"تسجيل دخول الطالب",loginSubtitle:"اختر البرنامج وأدخل بيانات حسابك.",
   loginProgramLabel:"اختر البرنامج",emailLabel:"البريد الإلكتروني",passwordLabel:"كلمة المرور",
   loginButton:"تسجيل الدخول",forgotButton:"نسيت كلمة المرور؟",createButton:"إنشاء حساب طالب",
   registerTitle:"تسجيل طالب جديد",registerNote:"سيحتاج حسابك إلى موافقة المسؤول.",
@@ -510,13 +295,13 @@ const translations={
   registerProgramLabel:"اختر البرنامج",registerButton:"إرسال طلب التسجيل",backButton:"العودة للدخول",
   adminTitle:"لوحة تحكم المسؤول",pendingTitle:"طلبات الطلاب المعلقة",
   approvedTitle:"الطلاب المقبولون",manageTitle:"إدارة معلومات البرامج",
-  adminProgramLabel:"البرنامج",adminYearLabel:"السنة الدراسية",saveButton:"حفظ معلومات البرنامج",
-  studentTitle:"لوحة الطالب",welcomeLabel:"مرحباً بك في بوابتك",yearLabel:"السنة الدراسية",
+  adminProgramLabel:"البرنامج",adminYearLabel:"السنة الدراسية",
+  saveButton:"حفظ معلومات البرنامج",studentTitle:"لوحة الطالب",
+  welcomeLabel:"مرحباً بك في بوابتك",yearLabel:"السنة الدراسية",
   statusLabel:"حالة الحساب",attendanceLabel:"الحضور",
   academicTitle:"المواد التعليمية والمعلومات الأكاديمية",coursesTitle:"مقرراتي الدراسية",
   adminHelpText:"اختر البرنامج والسنة الدراسية. أضف مقرراً واحداً في كل سطر. تنسيق المقرر: الرمز | اسم المقرر | الساعات | الفصل. للكتب والدروس استخدم: العنوان | رابط PDF. أضف الورش ومواعيد المحاضرات في قسم الجدول الدراسي.",
-  noCourses:"لم تتم إضافة مقررات بعد.",
-  noInformation:"لم يضف المسؤول هذه المعلومات بعد.",
+  noCourses:"لم تتم إضافة مقررات بعد.",noInformation:"لم يضف المسؤول هذه المعلومات بعد.",
   noPending:"لا توجد طلبات معلقة.",noApproved:"لا يوجد طلاب مقبولون.",
   waitingApproval:"حسابك بانتظار موافقة المسؤول.",
   yearMissing:"لم يتم تحديد سنتك الدراسية. يرجى التواصل مع المسؤول.",
@@ -533,8 +318,7 @@ const translations={
   passwordLength:"يجب ألا تقل كلمة المرور عن ستة أحرف.",
   registrationSent:"تم إرسال التسجيل. يرجى انتظار موافقة المسؤول.",
   adminRequired:"يلزم تسجيل دخول المسؤول.",
-  saved:"تم حفظ معلومات البرنامج.",
-  loaded:"تم تحميل معلومات البرنامج.",
+  saved:"تم حفظ معلومات البرنامج.",loaded:"تم تحميل معلومات البرنامج.",
   courseCode:"رمز المقرر",credits:"الساعات",semester:"الفصل الدراسي",
   attendanceSaved:"تم حفظ الحضور.",yearUpdated:"تم تحديث سنة الطالب.",
   footer:"© 2026 SIS UniPortal · بوابة تعليمية مستقلة"
@@ -547,499 +331,222 @@ function programName(id){
  return p?(language==="ar"?p.ar:p.en):id;
 }
 function showMessage(id,text,success=false){
- const el=$(id);
- el.textContent=text;
+ const el=$(id);el.textContent=text;
  el.className="message"+(success?" success":"");
 }
 function fillProgramSelect(select){
- const previous=select.value;
- select.replaceChildren();
+ const previous=select.value;select.replaceChildren();
  programs.forEach(p=>{
   const option=document.createElement("option");
-  option.value=p.id;
-  option.textContent=language==="ar"?p.ar:p.en;
+  option.value=p.id;option.textContent=language==="ar"?p.ar:p.en;
   select.appendChild(option);
  });
  if(programs.some(p=>p.id===previous))select.value=previous;
 }
 function buildEditorFields(savedValues={}){
- const holder=$("editorFields");
- holder.replaceChildren();
+ const holder=$("editorFields");holder.replaceChildren();
  fields.forEach(([key,en,ar])=>{
-  const wrapper=document.createElement("div");
-  wrapper.className="field";
-  const label=document.createElement("label");
-  label.htmlFor="edit_"+key;
+  const wrapper=document.createElement("div");wrapper.className="field";
+  const label=document.createElement("label");label.htmlFor="edit_"+key;
   label.textContent=language==="ar"?ar:en;
-  const area=document.createElement("textarea");
-  area.id="edit_"+key;
-  area.placeholder=label.textContent;
-  area.value=savedValues[key]||"";
-  if(key==="courses"){
-   area.placeholder=language==="ar"
-    ?"4730 | اسم المقرر | 3 | الفصل الأول"
-    :"4730 | Course title | 3 Credits | Semester 1";
-  }
-  if(key==="books"||key==="lessons"){
-   area.placeholder=language==="ar"
-    ?"اسم الكتاب أو الدرس | https://example.com/file.pdf"
-    :"Book or lesson title | https://example.com/file.pdf";
-  }
-  wrapper.append(label,area);
-  holder.appendChild(wrapper);
+  const area=document.createElement("textarea");area.id="edit_"+key;
+  area.placeholder=label.textContent;area.value=savedValues[key]||"";
+  if(key==="courses")area.placeholder=language==="ar"?"4730 | اسم المقرر | 3 | الفصل الأول":"4730 | Course title | 3 Credits | Semester 1";
+  if(key==="books"||key==="lessons")area.placeholder=language==="ar"?"اسم الكتاب أو الدرس | https://example.com/file.pdf":"Book or lesson title | https://example.com/file.pdf";
+  wrapper.append(label,area);holder.appendChild(wrapper);
  });
 }
 function setLanguage(lang){
  const oldValues={};
- fields.forEach(([key])=>{
-  const el=$("edit_"+key);
-  if(el)oldValues[key]=el.value;
- });
- language=lang;
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ fields.forEach(([key])=>{const el=$("edit_"+key);if(el)oldValues[key]=el.value});
+ language=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  $("languageButton").textContent=lang==="ar"?"English":"العربية";
- fillProgramSelect($("loginProgram"));
- fillProgramSelect($("studentCourse"));
- fillProgramSelect($("editProgram"));
-
- const ids=[
- "loginTitle","loginSubtitle","loginProgramLabel","emailLabel","passwordLabel",
- "loginButton","forgotButton","createButton","registerTitle","registerNote",
- "nameLabel","registerEmailLabel","registerPasswordLabel","registerProgramLabel",
- "registerButton","backButton","adminTitle","pendingTitle","approvedTitle",
- "manageTitle","adminProgramLabel","adminYearLabel","saveButton","studentTitle",
- "welcomeLabel","yearLabel","statusLabel","attendanceLabel","academicTitle","coursesTitle"
- ];
+ fillProgramSelect($("loginProgram"));fillProgramSelect($("studentCourse"));fillProgramSelect($("editProgram"));
+ const ids=["loginTitle","loginSubtitle","loginProgramLabel","emailLabel","passwordLabel","loginButton","forgotButton","createButton","registerTitle","registerNote","nameLabel","registerEmailLabel","registerPasswordLabel","registerProgramLabel","registerButton","backButton","adminTitle","pendingTitle","approvedTitle","manageTitle","adminProgramLabel","adminYearLabel","saveButton","studentTitle","welcomeLabel","yearLabel","statusLabel","attendanceLabel","academicTitle","coursesTitle"];
  ids.forEach(id=>{if($(id))$(id).textContent=tr(id)});
-
- $("heroTitle").textContent=lang==="ar"
-  ?"رحلتك العلمية تبدأ من هنا"
-  :"Knowledge is a journey. Begin yours here.";
- $("heroText").textContent=lang==="ar"
-  ?"بوابتك الأكاديمية للدراسات الإسلامية والمقررات والكتب والدروس ومعلومات الطلاب."
-  :"Your academic home for Islamic studies, courses, books, lessons and student information.";
+ $("heroTitle").textContent=lang==="ar"?"رحلتك العلمية تبدأ من هنا":"Knowledge is a journey. Begin yours here.";
+ $("heroText").textContent=lang==="ar"?"بوابتك الأكاديمية للدراسات الإسلامية والمقررات والكتب والدروس ومعلومات الطلاب.":"Your academic home for Islamic studies, courses, books, lessons and student information.";
  $("welcomeKicker").textContent=lang==="ar"?"تعلّم • ابحث • تطور":"LEARN • RESEARCH • GROW";
  $("brandSubtitle").textContent=lang==="ar"?"بوابة التعلم الجامعية":"ISLAMIC UNIVERSITY LEARNING PORTAL";
  $("adminKicker").textContent=lang==="ar"?"الإدارة":"ADMINISTRATION";
  $("studentKicker").textContent=lang==="ar"?"مساحة الطالب":"STUDENT SPACE";
- $("adminHelpText").textContent=tr("adminHelpText");
- $("footerText").textContent=tr("footer");
- $("studentStatus").textContent=tr("approved");
- buildEditorFields(oldValues);
+ $("adminHelpText").textContent=tr("adminHelpText");$("footerText").textContent=tr("footer");
+ $("studentStatus").textContent=tr("approved");buildEditorFields(oldValues);
 }
-function toggleLanguage(){
- setLanguage(language==="en"?"ar":"en");
-}
-function toggleRegistration(){
- $("registrationBox").hidden=!$("registrationBox").hidden;
- showMessage("loginMessage","");
-}
-function hideAll(){
- $("adminPanel").hidden=true;
- $("studentDashboard").hidden=true;
-}
-function showLogin(){
- hideAll();
- $("accountView").hidden=false;
-}
-function makeCard(extraClass=""){
- const d=document.createElement("div");
- d.className="card "+extraClass;
- return d;
-}
-function addText(parent,text){
- const p=document.createElement("p");
- p.textContent=text;
- parent.appendChild(p);
- return p;
-}
+function toggleLanguage(){setLanguage(language==="en"?"ar":"en")}
+function toggleRegistration(){$("registrationBox").hidden=!$("registrationBox").hidden;showMessage("loginMessage","")}
+function hideAll(){$("adminPanel").hidden=true;$("studentDashboard").hidden=true}
+function showLogin(){hideAll();$("accountView").hidden=false}
+function makeCard(extraClass=""){const d=document.createElement("div");d.className="card "+extraClass;return d}
+function addText(parent,text){const p=document.createElement("p");p.textContent=text;parent.appendChild(p);return p}
 function addButton(parent,label,handler){
- const b=document.createElement("button");
- b.className="secondary";
- b.type="button";
- b.textContent=label;
- b.addEventListener("click",handler);
- parent.appendChild(b);
- return b;
+ const b=document.createElement("button");b.className="secondary";b.type="button";b.textContent=label;b.addEventListener("click",handler);parent.appendChild(b);return b;
 }
 function academicCollectionRef(course,year){
- return course==="phd-tafseer"
-  ?doc(db,"academicYears",String(year))
-  :doc(db,"programAcademic",course+"_"+year);
+ return course==="phd-tafseer"?doc(db,"academicYears",String(year)):doc(db,"programAcademic",course+"_"+year);
 }
 function safeHttpUrl(value){
- try{
-  const url=new URL(value);
-  if(url.protocol==="https:"||url.protocol==="http:")return url.href;
- }catch(e){}
+ try{const url=new URL(value);if(url.protocol==="https:"||url.protocol==="http:")return url.href}catch(e){}
  return null;
 }
 function addLinkedText(parent,text){
  const lines=String(text||"").split(/\r?\n/);
  lines.forEach(line=>{
-  const item=document.createElement("div");
-  item.className="material-line";
+  const item=document.createElement("div");item.className="material-line";
   const separator=line.lastIndexOf("|");
   if(separator>=0){
-   const label=line.slice(0,separator).trim();
-   const possibleUrl=line.slice(separator+1).trim();
+   const label=line.slice(0,separator).trim(),possibleUrl=line.slice(separator+1).trim();
    const safeUrl=safeHttpUrl(possibleUrl);
    if(safeUrl){
-    const a=document.createElement("a");
-    a.href=safeUrl;
-    a.target="_blank";
-    a.rel="noopener noreferrer";
-    a.textContent=label||safeUrl;
-    item.appendChild(a);
-   }else{
-    item.textContent=line;
-   }
-  }else{
-   item.textContent=line;
-  }
+    const a=document.createElement("a");a.href=safeUrl;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label||safeUrl;item.appendChild(a);
+   }else item.textContent=line;
+  }else item.textContent=line;
   if(line.trim())parent.appendChild(item);
  });
 }
 function addMaterialCard(parent,title,value){
- const card=makeCard();
- const heading=document.createElement("h3");
- heading.textContent=title;
- card.appendChild(heading);
- if(String(value||"").trim()){
-  addLinkedText(card,value);
- }else{
-  const p=document.createElement("p");
-  p.className="empty";
-  p.textContent=tr("noInformation");
-  card.appendChild(p);
- }
+ const card=makeCard(),heading=document.createElement("h3");heading.textContent=title;card.appendChild(heading);
+ if(String(value||"").trim())addLinkedText(card,value);
+ else{const p=document.createElement("p");p.className="empty";p.textContent=tr("noInformation");card.appendChild(p)}
  parent.appendChild(card);
 }
 function renderCourses(courseText){
- const holder=$("studentCourses");
- holder.replaceChildren();
+ const holder=$("studentCourses");holder.replaceChildren();
  const lines=String(courseText||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- if(!lines.length){
-  const p=document.createElement("p");
-  p.className="empty";
-  p.textContent=tr("noCourses");
-  holder.appendChild(p);
-  return;
- }
+ if(!lines.length){const p=document.createElement("p");p.className="empty";p.textContent=tr("noCourses");holder.appendChild(p);return}
  lines.forEach(line=>{
-  const parts=line.split("|").map(x=>x.trim());
-  const card=makeCard("course-card");
+  const parts=line.split("|").map(x=>x.trim()),card=makeCard("course-card");
   if(parts.length>=2){
-   const code=document.createElement("div");
-   code.className="course-code";
-   code.textContent=parts[0];
-   const title=document.createElement("div");
-   title.className="course-title";
-   title.textContent=parts[1];
-   card.append(code,title);
-   const meta=document.createElement("div");
-   meta.className="course-meta";
-   const details=[];
+   const code=document.createElement("div");code.className="course-code";code.textContent=parts[0];
+   const title=document.createElement("div");title.className="course-title";title.textContent=parts[1];card.append(code,title);
+   const meta=document.createElement("div");meta.className="course-meta";const details=[];
    if(parts[2])details.push((language==="ar"?"الساعات: ":"Credits: ")+parts[2]);
    if(parts[3])details.push((language==="ar"?"الفصل: ":"Semester: ")+parts[3]);
    if(parts.length>4)details.push(parts.slice(4).join(" | "));
-   meta.textContent=details.join(" · ");
-   card.appendChild(meta);
-  }else{
-   const title=document.createElement("div");
-   title.className="course-title";
-   title.textContent=line;
-   card.appendChild(title);
-  }
+   meta.textContent=details.join(" · ");card.appendChild(meta);
+  }else{const title=document.createElement("div");title.className="course-title";title.textContent=line;card.appendChild(title)}
   holder.appendChild(card);
  });
 }
 
 async function registerStudent(){
- const name=$("studentName").value.trim();
- const email=$("studentEmail").value.trim();
- const password=$("studentPassword").value;
- const course=$("studentCourse").value;
- if(!name||!email||!password){
-  showMessage("loginMessage",tr("fillFields"));
-  return;
- }
- if(password.length<6){
-  showMessage("loginMessage",tr("passwordLength"));
-  return;
- }
- const button=$("registerButton");
- button.disabled=true;
+ const name=$("studentName").value.trim(),email=$("studentEmail").value.trim(),password=$("studentPassword").value,course=$("studentCourse").value;
+ if(!name||!email||!password){showMessage("loginMessage",tr("fillFields"));return}
+ if(password.length<6){showMessage("loginMessage",tr("passwordLength"));return}
+ const button=$("registerButton");button.disabled=true;
  try{
   const result=await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(doc(db,"users",result.user.uid),{
-   name,email,role:"student",approved:false,course
-  });
-  await signOut(auth);
-  $("studentPassword").value="";
+  await setDoc(doc(db,"users",result.user.uid),{name,email,role:"student",approved:false,course});
+  await signOut(auth);$("studentPassword").value="";
   showMessage("loginMessage",tr("registrationSent"),true);
- }catch(e){
-  showMessage("loginMessage","Registration error: "+e.message);
- }finally{
-  button.disabled=false;
- }
+ }catch(e){showMessage("loginMessage","Registration error: "+e.message)}
+ finally{button.disabled=false}
 }
-
 async function resetPassword(){
  const email=$("loginEmail").value.trim();
- if(!email){
-  showMessage("loginMessage",tr("passwordRequired"));
-  return;
- }
- try{
-  await sendPasswordResetEmail(auth,email);
-  showMessage("loginMessage",tr("resetSent"),true);
- }catch(e){
-  showMessage("loginMessage",e.message);
- }
+ if(!email){showMessage("loginMessage",tr("passwordRequired"));return}
+ try{await sendPasswordResetEmail(auth,email);showMessage("loginMessage",tr("resetSent"),true)}
+ catch(e){showMessage("loginMessage",e.message)}
 }
-
 async function loginStudent(){
- const email=$("loginEmail").value.trim();
- const password=$("loginPassword").value;
- const selectedProgram=$("loginProgram").value;
- if(!email||!password){
-  showMessage("loginMessage",tr("fillFields"));
-  return;
- }
- const button=$("loginButton");
- button.disabled=true;
+ const email=$("loginEmail").value.trim(),password=$("loginPassword").value,selectedProgram=$("loginProgram").value;
+ if(!email||!password){showMessage("loginMessage",tr("fillFields"));return}
+ const button=$("loginButton");button.disabled=true;
  try{
   const result=await signInWithEmailAndPassword(auth,email,password);
-  if(result.user.uid===ADMIN_UID){
-   await showAdminPanel();
-   showMessage("loginMessage","Administrator login successful.",true);
-   return;
-  }
+  if(result.user.uid===ADMIN_UID){await showAdminPanel();showMessage("loginMessage","Administrator login successful.",true);return}
   const snap=await getDoc(doc(db,"users",result.user.uid));
-  if(!snap.exists()){
-   await signOut(auth);
-   showLogin();
-   showMessage("loginMessage",tr("studentNotFound"));
-   return;
-  }
+  if(!snap.exists()){await signOut(auth);showLogin();showMessage("loginMessage",tr("studentNotFound"));return}
   const student=snap.data();
-  if(student.course!==selectedProgram){
-   await signOut(auth);
-   showLogin();
-   showMessage("loginMessage",tr("programmeMismatch"));
-   return;
-  }
+  if(student.course!==selectedProgram){await signOut(auth);showLogin();showMessage("loginMessage",tr("programmeMismatch"));return}
   await showStudentDashboard(result.user);
- }catch(e){
-  showMessage("loginMessage","Login error: "+e.message);
- }finally{
-  button.disabled=false;
- }
+ }catch(e){showMessage("loginMessage","Login error: "+e.message)}
+ finally{button.disabled=false}
 }
-
 async function showAdminPanel(){
- hideAll();
- $("accountView").hidden=true;
- $("adminPanel").hidden=false;
- await loadStudents();
- await loadAcademicInfo();
+ hideAll();$("accountView").hidden=true;$("adminPanel").hidden=false;
+ await loadStudents();await loadAcademicInfo();
 }
-
 async function loadStudents(){
- const pending=$("pendingStudents");
- const approved=$("approvedStudents");
- pending.replaceChildren();
- approved.replaceChildren();
+ const pending=$("pendingStudents"),approved=$("approvedStudents");pending.replaceChildren();approved.replaceChildren();
  try{
-  const snapshot=await getDocs(collection(db,"users"));
-  let pendingCount=0,approvedCount=0;
-
+  const snapshot=await getDocs(collection(db,"users"));let pendingCount=0,approvedCount=0;
   snapshot.forEach(s=>{
-   const student=s.data();
-   if(student.role!=="student")return;
+   const student=s.data();if(student.role!=="student")return;
    const card=makeCard("admin-student-card");
-   addText(card,tr("name")+": "+(student.name||""));
-   addText(card,tr("email")+": "+(student.email||""));
-   addText(card,tr("programme")+": "+programName(student.course));
-
+   addText(card,tr("name")+": "+(student.name||""));addText(card,tr("email")+": "+(student.email||""));addText(card,tr("programme")+": "+programName(student.course));
    if(student.approved!==true){
     pendingCount++;
     const year=document.createElement("select");
-    ["1","2","3"].forEach(y=>{
-     const option=document.createElement("option");
-     option.value=y;
-     option.textContent=(language==="ar"?"السنة ":"Year ")+y;
-     year.appendChild(option);
-    });
+    ["1","2","3"].forEach(y=>{const option=document.createElement("option");option.value=y;option.textContent=(language==="ar"?"السنة ":"Year ")+y;year.appendChild(option)});
     const approve=addButton(card,tr("approve"),async()=>{
      approve.disabled=true;
-     try{
-      await updateDoc(doc(db,"users",s.id),{
-       approved:true,year:year.value
-      });
-      await loadStudents();
-     }catch(e){
-      approve.disabled=false;
-      alert(e.message);
-     }
+     try{await updateDoc(doc(db,"users",s.id),{approved:true,year:year.value});await loadStudents()}
+     catch(e){approve.disabled=false;alert(e.message)}
     });
-    card.append(year);
-    pending.appendChild(card);
+    card.append(year);pending.appendChild(card);
    }else{
-    approvedCount++;
-    addText(card,tr("assignedYear")+": "+(student.year||"—"));
+    approvedCount++;addText(card,tr("assignedYear")+": "+(student.year||"—"));
     const year=document.createElement("select");
-    ["1","2","3"].forEach(y=>{
-     const option=document.createElement("option");
-     option.value=y;
-     option.textContent=(language==="ar"?"السنة ":"Year ")+y;
-     if(String(student.year)===y)option.selected=true;
-     year.appendChild(option);
-    });
+    ["1","2","3"].forEach(y=>{const option=document.createElement("option");option.value=y;option.textContent=(language==="ar"?"السنة ":"Year ")+y;if(String(student.year)===y)option.selected=true;year.appendChild(option)});
     addButton(card,tr("updateYear"),async()=>{
-     try{
-      await updateDoc(doc(db,"users",s.id),{year:year.value});
-      alert(tr("yearUpdated"));
-      await loadStudents();
-     }catch(e){alert(e.message)}
+     try{await updateDoc(doc(db,"users",s.id),{year:year.value});alert(tr("yearUpdated"));await loadStudents()}catch(e){alert(e.message)}
     });
-    const attendance=document.createElement("textarea");
-    attendance.placeholder=tr("attendancePlaceholder");
-    attendance.value=student.attendance||"";
+    const attendance=document.createElement("textarea");attendance.placeholder=tr("attendancePlaceholder");attendance.value=student.attendance||"";
     addButton(card,tr("saveAttendance"),async()=>{
-     try{
-      await updateDoc(doc(db,"users",s.id),{attendance:attendance.value});
-      alert(tr("attendanceSaved"));
-     }catch(e){alert(e.message)}
+     try{await updateDoc(doc(db,"users",s.id),{attendance:attendance.value});alert(tr("attendanceSaved"))}catch(e){alert(e.message)}
     });
-    card.append(year,attendance);
-    approved.appendChild(card);
+    card.append(year,attendance);approved.appendChild(card);
    }
   });
-
-  if(!pendingCount){
-   const p=document.createElement("p");
-   p.className="empty";
-   p.textContent=tr("noPending");
-   pending.appendChild(p);
-  }
-  if(!approvedCount){
-   const p=document.createElement("p");
-   p.className="empty";
-   p.textContent=tr("noApproved");
-   approved.appendChild(p);
-  }
- }catch(e){
-  const p=document.createElement("p");
-  p.className="message";
-  p.textContent="Could not load students: "+e.message;
-  pending.appendChild(p);
- }
+  if(!pendingCount){const p=document.createElement("p");p.className="empty";p.textContent=tr("noPending");pending.appendChild(p)}
+  if(!approvedCount){const p=document.createElement("p");p.className="empty";p.textContent=tr("noApproved");approved.appendChild(p)}
+ }catch(e){const p=document.createElement("p");p.className="message";p.textContent="Could not load students: "+e.message;pending.appendChild(p)}
 }
-
 async function loadAcademicInfo(){
- const course=$("editProgram").value;
- const year=$("editYear").value;
- if(!course)return;
+ const course=$("editProgram").value,year=$("editYear").value;if(!course)return;
  try{
-  const snap=await getDoc(academicCollectionRef(course,year));
-  const data=snap.exists()?snap.data():{};
-  buildEditorFields(data);
-  showMessage("academicMessage",tr("loaded")+" — "+programName(course)+" — Year "+year,true);
- }catch(e){
-  showMessage("academicMessage","Load error: "+e.message);
- }
+  const snap=await getDoc(academicCollectionRef(course,year)),data=snap.exists()?snap.data():{};
+  buildEditorFields(data);showMessage("academicMessage",tr("loaded")+" — "+programName(course)+" — Year "+year,true);
+ }catch(e){showMessage("academicMessage","Load error: "+e.message)}
 }
-
 async function saveAcademicInfo(){
- if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
-  showMessage("academicMessage",tr("adminRequired"));
-  return;
- }
- const course=$("editProgram").value;
- const year=$("editYear").value;
- const data={
-  course,
-  year:String(year),
-  updatedAt:new Date().toISOString()
- };
- fields.forEach(([key])=>{
-  data[key]=$("edit_"+key).value;
- });
- const button=$("saveButton");
- button.disabled=true;
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){showMessage("academicMessage",tr("adminRequired"));return}
+ const course=$("editProgram").value,year=$("editYear").value;
+ const data={course,year:String(year),updatedAt:new Date().toISOString()};
+ fields.forEach(([key])=>{data[key]=$("edit_"+key).value});
+ const button=$("saveButton");button.disabled=true;
  try{
   await setDoc(academicCollectionRef(course,year),data,{merge:true});
   showMessage("academicMessage",tr("saved")+" — "+programName(course)+" — Year "+year,true);
- }catch(e){
-  showMessage("academicMessage","Save error: "+e.message);
- }finally{
-  button.disabled=false;
- }
+ }catch(e){showMessage("academicMessage","Save error: "+e.message)}
+ finally{button.disabled=false}
 }
-
 async function showStudentDashboard(user){
- hideAll();
- $("accountView").hidden=true;
+ hideAll();$("accountView").hidden=true;
  try{
   const snap=await getDoc(doc(db,"users",user.uid));
-  if(!snap.exists()){
-   showLogin();
-   showMessage("loginMessage",tr("studentNotFound"));
-   return;
-  }
+  if(!snap.exists()){showLogin();showMessage("loginMessage",tr("studentNotFound"));return}
   const student=snap.data();
-  if(student.approved!==true){
-   await signOut(auth);
-   showLogin();
-   showMessage("loginMessage",tr("waitingApproval"));
-   return;
-  }
-  if(!["1","2","3"].includes(String(student.year))){
-   await signOut(auth);
-   showLogin();
-   showMessage("loginMessage",tr("yearMissing"));
-   return;
-  }
-
+  if(student.approved!==true){await signOut(auth);showLogin();showMessage("loginMessage",tr("waitingApproval"));return}
+  if(!["1","2","3"].includes(String(student.year))){await signOut(auth);showLogin();showMessage("loginMessage",tr("yearMissing"));return}
   currentStudent=student;
   $("welcomeStudent").textContent=student.name||"Student";
   $("studentProgram").textContent=programName(student.course);
   $("studentYear").textContent=(language==="ar"?"السنة ":"Year ")+student.year;
   $("studentAttendance").textContent=student.attendance||tr("noAttendance");
   $("studentStatus").textContent=tr("approved");
-
   const academic=await getDoc(academicCollectionRef(student.course,String(student.year)));
   const data=academic.exists()?academic.data():{};
-
   renderCourses(data.courses||"");
-  const materials=$("studentMaterials");
-  materials.replaceChildren();
-
-  fields.filter(([key])=>key!=="courses").forEach(([key,en,ar])=>{
-   const label=language==="ar"?ar:en;
-   addMaterialCard(materials,label,data[key]||"");
-  });
-
+  const materials=$("studentMaterials");materials.replaceChildren();
+  fields.filter(([key])=>key!=="courses").forEach(([key,en,ar])=>addMaterialCard(materials,language==="ar"?ar:en,data[key]||""));
   $("studentDashboard").hidden=false;
- }catch(e){
-  showLogin();
-  showMessage("loginMessage","Dashboard error: "+e.message);
- }
+ }catch(e){showLogin();showMessage("loginMessage","Dashboard error: "+e.message)}
 }
-
 async function logout(){
- try{
-  await signOut(auth);
-  currentStudent=null;
-  $("loginPassword").value="";
-  showLogin();
-  showMessage("loginMessage",tr("loggedOut"),true);
- }catch(e){
-  showMessage("loginMessage",e.message);
- }
+ try{await signOut(auth);currentStudent=null;$("loginPassword").value="";showLogin();showMessage("loginMessage",tr("loggedOut"),true)}
+ catch(e){showMessage("loginMessage",e.message)}
 }
 
 $("languageButton").addEventListener("click",toggleLanguage);
@@ -1057,16 +564,9 @@ $("editYear").addEventListener("change",loadAcademicInfo);
 setLanguage("en");
 
 onAuthStateChanged(auth,async user=>{
- if(!user){
-  currentStudent=null;
-  showLogin();
-  return;
- }
- if(user.uid===ADMIN_UID){
-  await showAdminPanel();
- }else{
-  await showStudentDashboard(user);
- }
+ if(!user){currentStudent=null;showLogin();return}
+ if(user.uid===ADMIN_UID)await showAdminPanel();
+ else await showStudentDashboard(user);
 });
 </script>
 </body>
