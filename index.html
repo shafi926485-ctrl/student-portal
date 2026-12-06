@@ -148,7 +148,17 @@ footer{text-align:center;color:#8b9388;padding:25px 12px;font:11px Arial,sans-se
  <div class="auth">
   <h2 id="loginTitle">Student Login</h2>
   <p id="loginSubtitle">Choose your programme and enter your account details.</p>
-  <div class="field"><label id="loginProgramLabel" for="loginProgram">Select programme</label><select id="loginProgram"></select></div>
+  <div class="field">
+   <label id="loginProgramLabel" for="loginProgram">Select programme</label>
+   <select id="loginProgram">
+    <option value="phd-tafseer">PhD Quran & Tafseer</option>
+    <option value="bs-islamic">BS Islamic Studies</option>
+    <option value="ma-islamic">MA Islamic Studies</option>
+    <option value="hadith">Hadith Studies</option>
+    <option value="fiqh">Islamic Jurisprudence (Fiqh)</option>
+    <option value="arabic">Arabic Language & Literature</option>
+   </select>
+  </div>
   <div class="field"><label id="emailLabel" for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com"></div>
   <div class="field"><label id="passwordLabel" for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
   <button class="primary full" type="button" id="loginButton">Sign in</button>
@@ -163,7 +173,17 @@ footer{text-align:center;color:#8b9388;padding:25px 12px;font:11px Arial,sans-se
    <div class="field"><label id="nameLabel" for="studentName">Full name</label><input id="studentName" autocomplete="name"></div>
    <div class="field"><label id="registerEmailLabel" for="studentEmail">Email address</label><input id="studentEmail" type="email" autocomplete="email"></div>
    <div class="field"><label id="registerPasswordLabel" for="studentPassword">Password</label><input id="studentPassword" type="password" autocomplete="new-password"></div>
-   <div class="field"><label id="registerProgramLabel" for="studentCourse">Choose programme</label><select id="studentCourse"></select></div>
+   <div class="field">
+    <label id="registerProgramLabel" for="studentCourse">Choose programme</label>
+    <select id="studentCourse">
+     <option value="phd-tafseer">PhD Quran & Tafseer</option>
+     <option value="bs-islamic">BS Islamic Studies</option>
+     <option value="ma-islamic">MA Islamic Studies</option>
+     <option value="hadith">Hadith Studies</option>
+     <option value="fiqh">Islamic Jurisprudence (Fiqh)</option>
+     <option value="arabic">Arabic Language & Literature</option>
+    </select>
+   </div>
    <button class="primary full" type="button" id="registerButton">Submit registration</button>
    <button class="link" type="button" id="backButton">Back to login</button>
   </div>
@@ -179,7 +199,17 @@ footer{text-align:center;color:#8b9388;padding:25px 12px;font:11px Arial,sans-se
  <h2 class="section-title" id="manageTitle">Manage programme information</h2>
  <p id="adminHelpText" class="empty">Select a programme and academic year. Add one course per line. Course format: Course code | Course title | Credits | Semester. For books and lessons, use: Title | https://example.com/file.pdf. Add workshops and class timings in the timetable section.</p>
  <div class="admin-form">
-  <div class="field"><label id="adminProgramLabel" for="editProgram">Programme</label><select id="editProgram"></select></div>
+  <div class="field">
+   <label id="adminProgramLabel" for="editProgram">Programme</label>
+   <select id="editProgram">
+    <option value="phd-tafseer">PhD Quran & Tafseer</option>
+    <option value="bs-islamic">BS Islamic Studies</option>
+    <option value="ma-islamic">MA Islamic Studies</option>
+    <option value="hadith">Hadith Studies</option>
+    <option value="fiqh">Islamic Jurisprudence (Fiqh)</option>
+    <option value="arabic">Arabic Language & Literature</option>
+   </select>
+  </div>
   <div class="field"><label id="adminYearLabel" for="editYear">Academic year</label><select id="editYear"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option></select></div>
   <div id="editorFields"></div>
   <button class="primary" type="button" id="saveButton">Save programme information</button>
@@ -336,7 +366,8 @@ function showMessage(id,text,success=false){
  el.className="message"+(success?" success":"");
 }
 function fillProgramSelect(select){
- const previous=select.value;select.replaceChildren();
+ const previous=select.value;
+ select.replaceChildren();
  programs.forEach(p=>{
   const option=document.createElement("option");
   option.value=p.id;option.textContent=language==="ar"?p.ar:p.en;
@@ -394,137 +425,149 @@ function safeHttpUrl(value){
  return null;
 }
 
-/* UPDATED BOOK AND MATERIAL LINK DISPLAY */
 function addLinkedText(parent,text){
- const lines=String(text||"")
-  .split(/\r?\n/)
-  .map(line=>line.trim())
-  .filter(Boolean);
-
+ const lines=String(text||"").split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
  let pendingTitle=null;
  let pendingElement=null;
 
  lines.forEach(line=>{
   const separator=line.lastIndexOf("|");
-
-  // Format 1: Book title | https://example.com/book
   if(separator>=0){
    const label=line.slice(0,separator).trim();
    const url=line.slice(separator+1).trim();
    const safeUrl=safeHttpUrl(url);
-
    const item=document.createElement("div");
    item.className="material-line";
-
    if(safeUrl){
     const link=document.createElement("a");
-    link.href=safeUrl;
-    link.target="_blank";
+    link.href=safeUrl;link.target="_blank";
     link.rel="noopener noreferrer";
     link.textContent=label||"Open / Read / Download";
     item.appendChild(link);
-   }else{
-    item.textContent=line;
-   }
-
+   }else{item.textContent=line}
    parent.appendChild(item);
-   pendingTitle=null;
-   pendingElement=null;
+   pendingTitle=null;pendingElement=null;
    return;
   }
 
-  // Format 2: URL on a separate line below the book title
   const safeUrl=safeHttpUrl(line);
-
   if(safeUrl){
    const item=document.createElement("div");
    item.className="material-line";
-
    const link=document.createElement("a");
-   link.href=safeUrl;
-   link.target="_blank";
+   link.href=safeUrl;link.target="_blank";
    link.rel="noopener noreferrer";
    link.textContent=pendingTitle||"Open / Read / Download";
-
    if(pendingElement){
     pendingElement.appendChild(document.createTextNode(" — "));
     pendingElement.appendChild(link);
    }else{
-    item.appendChild(link);
-    parent.appendChild(item);
+    item.appendChild(link);parent.appendChild(item);
    }
-
-   pendingTitle=null;
-   pendingElement=null;
+   pendingTitle=null;pendingElement=null;
    return;
   }
 
-  // Ordinary text, such as a book title or access notice
   const item=document.createElement("div");
-  item.className="material-line";
-  item.textContent=line;
+  item.className="material-line";item.textContent=line;
   parent.appendChild(item);
-
-  pendingTitle=line;
-  pendingElement=item;
+  pendingTitle=line;pendingElement=item;
  });
 }
 
 function addMaterialCard(parent,title,value){
- const card=makeCard(),heading=document.createElement("h3");heading.textContent=title;card.appendChild(heading);
+ const card=makeCard(),heading=document.createElement("h3");
+ heading.textContent=title;card.appendChild(heading);
  if(String(value||"").trim())addLinkedText(card,value);
- else{const p=document.createElement("p");p.className="empty";p.textContent=tr("noInformation");card.appendChild(p)}
+ else{
+  const p=document.createElement("p");p.className="empty";
+  p.textContent=tr("noInformation");card.appendChild(p);
+ }
  parent.appendChild(card);
 }
 function renderCourses(courseText){
  const holder=$("studentCourses");holder.replaceChildren();
  const lines=String(courseText||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- if(!lines.length){const p=document.createElement("p");p.className="empty";p.textContent=tr("noCourses");holder.appendChild(p);return}
+ if(!lines.length){
+  const p=document.createElement("p");p.className="empty";
+  p.textContent=tr("noCourses");holder.appendChild(p);return;
+ }
  lines.forEach(line=>{
   const parts=line.split("|").map(x=>x.trim()),card=makeCard("course-card");
   if(parts.length>=2){
    const code=document.createElement("div");code.className="course-code";code.textContent=parts[0];
-   const title=document.createElement("div");title.className="course-title";title.textContent=parts[1];card.append(code,title);
-   const meta=document.createElement("div");meta.className="course-meta";const details=[];
+   const title=document.createElement("div");title.className="course-title";title.textContent=parts[1];
+   card.append(code,title);
+   const meta=document.createElement("div");meta.className="course-meta";
+   const details=[];
    if(parts[2])details.push((language==="ar"?"الساعات: ":"Credits: ")+parts[2]);
    if(parts[3])details.push((language==="ar"?"الفصل: ":"Semester: ")+parts[3]);
    if(parts.length>4)details.push(parts.slice(4).join(" | "));
    meta.textContent=details.join(" · ");card.appendChild(meta);
-  }else{const title=document.createElement("div");title.className="course-title";title.textContent=line;card.appendChild(title)}
+  }else{
+   const title=document.createElement("div");title.className="course-title";
+   title.textContent=line;card.appendChild(title);
+  }
   holder.appendChild(card);
  });
 }
 
 async function registerStudent(){
- const name=$("studentName").value.trim(),email=$("studentEmail").value.trim(),password=$("studentPassword").value,course=$("studentCourse").value;
+ const name=$("studentName").value.trim();
+ const email=$("studentEmail").value.trim();
+ const password=$("studentPassword").value;
+ const course=$("studentCourse").value;
  if(!name||!email||!password){showMessage("loginMessage",tr("fillFields"));return}
  if(password.length<6){showMessage("loginMessage",tr("passwordLength"));return}
  const button=$("registerButton");button.disabled=true;
+ let createdUser=null;
  try{
   const result=await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(doc(db,"users",result.user.uid),{name,email,role:"student",approved:false,course});
-  await signOut(auth);$("studentPassword").value="";
+  createdUser=result.user;
+  await setDoc(doc(db,"users",result.user.uid),{
+   name,email,role:"student",approved:false,course
+  });
+  await signOut(auth);
+  $("studentPassword").value="";
   showMessage("loginMessage",tr("registrationSent"),true);
- }catch(e){showMessage("loginMessage","Registration error: "+e.message)}
- finally{button.disabled=false}
+ }catch(e){
+  if(createdUser){
+   try{await signOut(auth)}catch(signOutError){}
+  }
+  showMessage("loginMessage","Registration error: "+e.message);
+ }finally{button.disabled=false}
 }
 async function resetPassword(){
  const email=$("loginEmail").value.trim();
  if(!email){showMessage("loginMessage",tr("passwordRequired"));return}
- try{await sendPasswordResetEmail(auth,email);showMessage("loginMessage",tr("resetSent"),true)}
- catch(e){showMessage("loginMessage",e.message)}
+ try{
+  await sendPasswordResetEmail(auth,email);
+  showMessage("loginMessage",tr("resetSent"),true);
+ }catch(e){showMessage("loginMessage",e.message)}
 }
 async function loginStudent(){
- const email=$("loginEmail").value.trim(),password=$("loginPassword").value,selectedProgram=$("loginProgram").value;
+ const email=$("loginEmail").value.trim();
+ const password=$("loginPassword").value;
+ const selectedProgram=$("loginProgram").value;
  if(!email||!password){showMessage("loginMessage",tr("fillFields"));return}
  const button=$("loginButton");button.disabled=true;
  try{
   const result=await signInWithEmailAndPassword(auth,email,password);
-  if(result.user.uid===ADMIN_UID){await showAdminPanel();showMessage("loginMessage","Administrator login successful.",true);return}
+  if(result.user.uid===ADMIN_UID){
+   await showAdminPanel();
+   showMessage("loginMessage","Administrator login successful.",true);
+   return;
+  }
   const snap=await getDoc(doc(db,"users",result.user.uid));
-  if(!snap.exists()){await signOut(auth);showLogin();showMessage("loginMessage",tr("studentNotFound"));return}
+  if(!snap.exists()){
+   await signOut(auth);showLogin();
+   showMessage("loginMessage",tr("studentNotFound"));return;
+  }
   const student=snap.data();
-  if(student.course!==selectedProgram){await signOut(auth);showLogin();showMessage("loginMessage",tr("programmeMismatch"));return}
+  if(student.course!==selectedProgram){
+   await signOut(auth);showLogin();
+   showMessage("loginMessage",tr("programmeMismatch"));return;
+  }
   await showStudentDashboard(result.user);
  }catch(e){showMessage("loginMessage","Login error: "+e.message)}
  finally{button.disabled=false}
@@ -534,50 +577,90 @@ async function showAdminPanel(){
  await loadStudents();await loadAcademicInfo();
 }
 async function loadStudents(){
- const pending=$("pendingStudents"),approved=$("approvedStudents");pending.replaceChildren();approved.replaceChildren();
+ const pending=$("pendingStudents"),approved=$("approvedStudents");
+ pending.replaceChildren();approved.replaceChildren();
  try{
-  const snapshot=await getDocs(collection(db,"users"));let pendingCount=0,approvedCount=0;
+  const snapshot=await getDocs(collection(db,"users"));
+  let pendingCount=0,approvedCount=0;
   snapshot.forEach(s=>{
-   const student=s.data();if(student.role!=="student")return;
+   const student=s.data();
+   if(student.role!=="student")return;
    const card=makeCard("admin-student-card");
-   addText(card,tr("name")+": "+(student.name||""));addText(card,tr("email")+": "+(student.email||""));addText(card,tr("programme")+": "+programName(student.course));
+   addText(card,tr("name")+": "+(student.name||""));
+   addText(card,tr("email")+": "+(student.email||""));
+   addText(card,tr("programme")+": "+programName(student.course));
    if(student.approved!==true){
     pendingCount++;
     const year=document.createElement("select");
-    ["1","2","3"].forEach(y=>{const option=document.createElement("option");option.value=y;option.textContent=(language==="ar"?"السنة ":"Year ")+y;year.appendChild(option)});
+    ["1","2","3"].forEach(y=>{
+     const option=document.createElement("option");
+     option.value=y;option.textContent=(language==="ar"?"السنة ":"Year ")+y;
+     year.appendChild(option);
+    });
     const approve=addButton(card,tr("approve"),async()=>{
      approve.disabled=true;
-     try{await updateDoc(doc(db,"users",s.id),{approved:true,year:year.value});await loadStudents()}
-     catch(e){approve.disabled=false;alert(e.message)}
+     try{
+      await updateDoc(doc(db,"users",s.id),{approved:true,year:year.value});
+      await loadStudents();
+     }catch(e){approve.disabled=false;alert(e.message)}
     });
     card.append(year);pending.appendChild(card);
    }else{
-    approvedCount++;addText(card,tr("assignedYear")+": "+(student.year||"—"));
+    approvedCount++;
+    addText(card,tr("assignedYear")+": "+(student.year||"—"));
     const year=document.createElement("select");
-    ["1","2","3"].forEach(y=>{const option=document.createElement("option");option.value=y;option.textContent=(language==="ar"?"السنة ":"Year ")+y;if(String(student.year)===y)option.selected=true;year.appendChild(option)});
-    addButton(card,tr("updateYear"),async()=>{
-     try{await updateDoc(doc(db,"users",s.id),{year:year.value});alert(tr("yearUpdated"));await loadStudents()}catch(e){alert(e.message)}
+    ["1","2","3"].forEach(y=>{
+     const option=document.createElement("option");
+     option.value=y;option.textContent=(language==="ar"?"السنة ":"Year ")+y;
+     if(String(student.year)===y)option.selected=true;
+     year.appendChild(option);
     });
-    const attendance=document.createElement("textarea");attendance.placeholder=tr("attendancePlaceholder");attendance.value=student.attendance||"";
+    addButton(card,tr("updateYear"),async()=>{
+     try{
+      await updateDoc(doc(db,"users",s.id),{year:year.value});
+      alert(tr("yearUpdated"));await loadStudents();
+     }catch(e){alert(e.message)}
+    });
+    const attendance=document.createElement("textarea");
+    attendance.placeholder=tr("attendancePlaceholder");
+    attendance.value=student.attendance||"";
     addButton(card,tr("saveAttendance"),async()=>{
-     try{await updateDoc(doc(db,"users",s.id),{attendance:attendance.value});alert(tr("attendanceSaved"))}catch(e){alert(e.message)}
+     try{
+      await updateDoc(doc(db,"users",s.id),{attendance:attendance.value});
+      alert(tr("attendanceSaved"));
+     }catch(e){alert(e.message)}
     });
     card.append(year,attendance);approved.appendChild(card);
    }
   });
-  if(!pendingCount){const p=document.createElement("p");p.className="empty";p.textContent=tr("noPending");pending.appendChild(p)}
-  if(!approvedCount){const p=document.createElement("p");p.className="empty";p.textContent=tr("noApproved");approved.appendChild(p)}
- }catch(e){const p=document.createElement("p");p.className="message";p.textContent="Could not load students: "+e.message;pending.appendChild(p)}
+  if(!pendingCount){
+   const p=document.createElement("p");p.className="empty";
+   p.textContent=tr("noPending");pending.appendChild(p);
+  }
+  if(!approvedCount){
+   const p=document.createElement("p");p.className="empty";
+   p.textContent=tr("noApproved");approved.appendChild(p);
+  }
+ }catch(e){
+  const p=document.createElement("p");p.className="message";
+  p.textContent="Could not load students: "+e.message;
+  pending.appendChild(p);
+ }
 }
 async function loadAcademicInfo(){
- const course=$("editProgram").value,year=$("editYear").value;if(!course)return;
+ const course=$("editProgram").value,year=$("editYear").value;
+ if(!course)return;
  try{
-  const snap=await getDoc(academicCollectionRef(course,year)),data=snap.exists()?snap.data():{};
-  buildEditorFields(data);showMessage("academicMessage",tr("loaded")+" — "+programName(course)+" — Year "+year,true);
+  const snap=await getDoc(academicCollectionRef(course,year));
+  const data=snap.exists()?snap.data():{};
+  buildEditorFields(data);
+  showMessage("academicMessage",tr("loaded")+" — "+programName(course)+" — Year "+year,true);
  }catch(e){showMessage("academicMessage","Load error: "+e.message)}
 }
 async function saveAcademicInfo(){
- if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){showMessage("academicMessage",tr("adminRequired"));return}
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
+  showMessage("academicMessage",tr("adminRequired"));return;
+ }
  const course=$("editProgram").value,year=$("editYear").value;
  const data={course,year:String(year),updatedAt:new Date().toISOString()};
  fields.forEach(([key])=>{data[key]=$("edit_"+key).value});
@@ -592,10 +675,18 @@ async function showStudentDashboard(user){
  hideAll();$("accountView").hidden=true;
  try{
   const snap=await getDoc(doc(db,"users",user.uid));
-  if(!snap.exists()){showLogin();showMessage("loginMessage",tr("studentNotFound"));return}
+  if(!snap.exists()){
+   showLogin();showMessage("loginMessage",tr("studentNotFound"));return;
+  }
   const student=snap.data();
-  if(student.approved!==true){await signOut(auth);showLogin();showMessage("loginMessage",tr("waitingApproval"));return}
-  if(!["1","2","3"].includes(String(student.year))){await signOut(auth);showLogin();showMessage("loginMessage",tr("yearMissing"));return}
+  if(student.approved!==true){
+   await signOut(auth);showLogin();
+   showMessage("loginMessage",tr("waitingApproval"));return;
+  }
+  if(!["1","2","3"].includes(String(student.year))){
+   await signOut(auth);showLogin();
+   showMessage("loginMessage",tr("yearMissing"));return;
+  }
   currentStudent=student;
   $("welcomeStudent").textContent=student.name||"Student";
   $("studentProgram").textContent=programName(student.course);
@@ -606,13 +697,20 @@ async function showStudentDashboard(user){
   const data=academic.exists()?academic.data():{};
   renderCourses(data.courses||"");
   const materials=$("studentMaterials");materials.replaceChildren();
-  fields.filter(([key])=>key!=="courses").forEach(([key,en,ar])=>addMaterialCard(materials,language==="ar"?ar:en,data[key]||""));
+  fields.filter(([key])=>key!=="courses").forEach(([key,en,ar])=>{
+   addMaterialCard(materials,language==="ar"?ar:en,data[key]||"");
+  });
   $("studentDashboard").hidden=false;
- }catch(e){showLogin();showMessage("loginMessage","Dashboard error: "+e.message)}
+ }catch(e){
+  showLogin();showMessage("loginMessage","Dashboard error: "+e.message);
+ }
 }
 async function logout(){
- try{await signOut(auth);currentStudent=null;$("loginPassword").value="";showLogin();showMessage("loginMessage",tr("loggedOut"),true)}
- catch(e){showMessage("loginMessage",e.message)}
+ try{
+  await signOut(auth);currentStudent=null;
+  $("loginPassword").value="";showLogin();
+  showMessage("loginMessage",tr("loggedOut"),true);
+ }catch(e){showMessage("loginMessage",e.message)}
 }
 
 $("languageButton").addEventListener("click",toggleLanguage);
@@ -630,7 +728,9 @@ $("editYear").addEventListener("change",loadAcademicInfo);
 setLanguage("en");
 
 onAuthStateChanged(auth,async user=>{
- if(!user){currentStudent=null;showLogin();return}
+ if(!user){
+  currentStudent=null;showLogin();return;
+ }
  if(user.uid===ADMIN_UID)await showAdminPanel();
  else await showStudentDashboard(user);
 });
