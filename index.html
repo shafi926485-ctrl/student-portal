@@ -4,81 +4,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101f35">
-<title>SIS UniPortal</title>
+<meta name="theme-color" content="#102c25">
+<title>SIS UniPortal | Islamic University</title>
+
 <style>
-:root{--navy:#101f35;--teal:#1c8c83;--gold:#c7a66a;--paper:#f5f3ed;--ink:#1b2b40;--muted:#718096;--line:#e5e8eb}
+:root{
+  --green:#102c25;
+  --green2:#194638;
+  --green3:#28634d;
+  --gold:#c5a15b;
+  --gold-light:#ead8a8;
+  --cream:#f8f5ec;
+  --paper:#fffdf8;
+  --ink:#26372f;
+  --muted:#78857d;
+  --line:#e9e2d2;
+  --shadow:0 14px 40px rgba(16,44,37,.09);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(197,161,91,.08),transparent 28%),
+    radial-gradient(circle at 90% 80%,rgba(25,70,56,.06),transparent 30%),
+    var(--cream);
+  color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0}
 [hidden]{display:none!important}
-header{background:var(--navy);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:20px;font-weight:bold;letter-spacing:1px}
-.brand small{display:block;color:var(--gold);font-size:10px;margin-top:5px}
-.lang{background:#ffffff20;color:white;padding:10px 15px;border-radius:8px}
-main{max-width:1150px;margin:35px auto;padding:0 16px}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 12px 35px #101f3510;margin-bottom:20px}
-.login-layout{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;padding:0}
-.welcome{background:linear-gradient(145deg,#142943,#0d1a2c);color:white;padding:45px;display:flex;flex-direction:column;justify-content:center;min-height:500px}
-.welcome h1{font-size:38px;line-height:1.35}
-.welcome p{color:#c5d0dc;line-height:1.9}
-.auth{padding:35px}
-h2{color:var(--navy);margin-top:5px}
-h3{color:var(--navy)}
-.field{margin:14px 0}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #dce2e7;border-radius:9px;background:#fbfcfd;color:var(--ink)}
-textarea{min-height:90px;resize:vertical}
-.primary{background:var(--teal);color:white;padding:13px 18px;border-radius:9px;font-weight:bold}
-.primary:disabled{opacity:.6;cursor:not-allowed}
+a{color:var(--green3)}
+header{
+  background:linear-gradient(120deg,#0c241e,#173e30 65%,#102c25);
+  color:white;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  border-bottom:3px solid var(--gold);
+  position:relative;
+  overflow:hidden;
+}
+header:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:
+    repeating-linear-gradient(45deg,transparent 0 17px,var(--gold) 18px 19px,transparent 20px 36px),
+    repeating-linear-gradient(-45deg,transparent 0 17px,var(--gold) 18px 19px,transparent 20px 36px);
+  mask-image:linear-gradient(90deg,black,transparent 65%);
+}
+.brand-wrap{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+.brand-mark{
+  width:48px;height:48px;flex:none;
+  display:grid;place-items:center;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  color:var(--gold-light);
+  font-size:25px;
+  background:#ffffff0b;
+  box-shadow:inset 0 0 0 4px #ffffff08;
+}
+.brand{font-size:21px;font-weight:bold;letter-spacing:1.5px}
+.brand small{
+  display:block;color:var(--gold-light);
+  font:10px Arial,sans-serif;letter-spacing:2px;margin-top:5px
+}
+.lang{
+  position:relative;z-index:1;
+  background:transparent;color:var(--gold-light);
+  border:1px solid var(--gold);
+  padding:10px 16px;border-radius:30px;
+  font-weight:bold
+}
+.lang:hover{background:var(--gold);color:var(--green)}
+main{max-width:1180px;margin:35px auto;padding:0 17px}
+.panel,.dashboard{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.login-layout{display:grid;grid-template-columns:1fr 1fr}
+.welcome{
+  background:
+    radial-gradient(circle at 80% 20%,#ffffff12,transparent 25%),
+    linear-gradient(145deg,#173e30,#0b241d);
+  color:white;padding:48px 42px;
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:530px;position:relative;overflow:hidden
+}
+.welcome:before,.welcome:after{
+  content:"";position:absolute;
+  width:220px;height:220px;
+  border:1px solid #c5a15b55;
+  transform:rotate(45deg);
+  pointer-events:none
+}
+.welcome:before{right:-105px;top:35px;box-shadow:0 0 0 13px #c5a15b0b,0 0 0 27px #c5a15b0b}
+.welcome:after{left:-150px;bottom:-155px;box-shadow:0 0 0 13px #c5a15b0b,0 0 0 27px #c5a15b0b}
+.kicker{
+  color:var(--gold-light);font:11px Arial,sans-serif;
+  letter-spacing:3px;text-transform:uppercase
+}
+.welcome h1{
+  font-size:clamp(30px,4vw,44px);
+  line-height:1.3;margin:20px 0 14px;
+  color:#fff;font-weight:normal
+}
+.welcome p{color:#d7e0d9;line-height:1.9;font:14px/2 Arial,sans-serif;max-width:430px}
+.welcome-ornament{
+  color:var(--gold);font-size:30px;margin-top:22px;
+  letter-spacing:9px;opacity:.9
+}
+.auth{padding:38px}
+.auth h2{font-size:27px}
+h2{color:var(--green);margin:5px 0 12px}
+h3{color:var(--green)}
+.auth>p{font:13px/1.7 Arial,sans-serif;color:var(--muted)}
+.field{margin:15px 0}
+label{
+  display:block;font: bold 12px Arial,sans-serif;
+  margin-bottom:8px;color:var(--green)
+}
+input,select,textarea{
+  width:100%;padding:13px 14px;
+  border:1px solid #dedaca;border-radius:9px;
+  background:#fffefa;color:var(--ink);
+  font:14px Arial,sans-serif;
+  outline:none;transition:.2s
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #c5a15b20
+}
+textarea{min-height:95px;resize:vertical;line-height:1.6}
+.primary{
+  background:linear-gradient(120deg,#b18b46,#d4b875);
+  color:#142d24;padding:13px 19px;border-radius:9px;
+  font:bold 13px Arial,sans-serif;
+  box-shadow:0 5px 14px #b18b4625;
+  transition:.2s
+}
+.primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .full{width:100%;margin-top:10px}
-.secondary{background:#edf3f2;color:#285b59;padding:10px 14px;border-radius:8px;margin:5px}
-.link{background:none;color:var(--teal);padding:10px 4px}
-.message{min-height:24px;color:#a14b38;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-.success{color:#16776f}
-.links{display:flex;justify-content:space-between;flex-wrap:wrap}
-.dashboard{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 12px 35px #101f3510}
-.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}
-.dash-top h1{color:var(--navy);margin:4px 0}
-.logout{background:#edf3f2;padding:11px 15px;border-radius:8px}
-.welcome-strip{background:linear-gradient(110deg,#122941,#1b4d5a);color:white;padding:22px;border-radius:13px;margin-bottom:20px}
-.welcome-strip h2{color:white;margin:7px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
-.card{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;background:white}
-.card h3{font-size:15px;margin:0 0 10px}
-.card p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:13px;color:#536277;margin:0}
-.section-title{margin:27px 0 13px;border-inline-start:4px solid var(--gold);padding-inline-start:12px;color:var(--navy)}
-.admin-form{background:#f8faf9;border:1px solid var(--line);border-radius:13px;padding:18px;margin-top:20px}
+.secondary{
+  background:#edf2eb;color:var(--green);
+  border:1px solid #dce6da;padding:10px 13px;
+  border-radius:8px;margin:4px;font: bold 12px Arial,sans-serif
+}
+.secondary:hover{background:#e1eadf}
+.link{background:none;color:var(--green3);padding:10px 4px;font:13px Arial,sans-serif}
+.message{
+  min-height:24px;color:#a14b38;
+  font:13px/1.6 Arial,sans-serif;overflow-wrap:anywhere
+}
+.success{color:#23754e}
+.links{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.dashboard{padding:28px}
+.dash-top{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding-bottom:18px;margin-bottom:22px
+}
+.dash-top small{
+  color:#a17d3c;font:bold 10px Arial,sans-serif;
+  letter-spacing:2px
+}
+.dash-top h1{color:var(--green);margin:6px 0;font-size:27px}
+.logout{
+  background:#f3eee2;color:var(--green);
+  border:1px solid var(--line);
+  padding:11px 16px;border-radius:8px;font:bold 12px Arial,sans-serif
+}
+.welcome-strip{
+  background:
+    radial-gradient(circle at 95% 15%,#ffffff14,transparent 23%),
+    linear-gradient(110deg,#102c25,#245740);
+  color:white;padding:25px;border-radius:14px;
+  margin-bottom:20px;border-inline-start:4px solid var(--gold);
+  position:relative;overflow:hidden
+}
+.welcome-strip:after{
+  content:"۞";position:absolute;right:22px;top:4px;
+  font-size:80px;color:#d9bd7a;opacity:.15
+}
+.welcome-strip h2{color:white;margin:8px 0;font-size:26px}
+.welcome-strip small{color:var(--gold-light);font:11px Arial,sans-serif;letter-spacing:1px}
+#studentProgram{color:#e5e9df;font:13px Arial,sans-serif}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:14px
+}
+.card{
+  border:1px solid var(--line);border-radius:12px;
+  padding:17px;min-width:0;background:#fffefa;
+  box-shadow:0 5px 15px #102c2508
+}
+.card h3{font-size:15px;margin:0 0 11px}
+.card p{
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  line-height:1.8;font:13px/1.8 Arial,sans-serif;
+  color:#53665c;margin:0
+}
+.section-title{
+  margin:29px 0 14px;
+  border-inline-start:4px solid var(--gold);
+  padding-inline-start:13px;color:var(--green);
+  font-size:20px
+}
+.admin-form{
+  background:#faf8f0;border:1px solid var(--line);
+  border-radius:13px;padding:20px;margin-top:20px
+}
 .admin-form button{margin-top:12px}
-.course-card{border-top:4px solid var(--teal)}
-.course-code{font-size:12px;font-weight:bold;color:var(--teal);margin-bottom:7px}
-.course-title{font-size:16px;font-weight:bold;color:var(--navy);margin-bottom:10px}
-.course-meta{font-size:12px;color:var(--muted);line-height:1.7}
-.material-line{padding:9px 0;border-bottom:1px solid #edf0f2;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.course-card{
+  border:1px solid #e8dfc8;
+  border-top:4px solid var(--gold);
+  background:linear-gradient(160deg,#fffefa,#faf7ed)
+}
+.course-code{
+  font: bold 11px Arial,sans-serif;color:#9b783b;
+  letter-spacing:1px;margin-bottom:9px
+}
+.course-title{font-size:17px;font-weight:bold;color:var(--green);margin-bottom:10px}
+.course-meta{font:12px/1.8 Arial,sans-serif;color:var(--muted)}
+.material-line{
+  padding:9px 0;border-bottom:1px solid #eee9dc;
+  font:13px/1.7 Arial,sans-serif;overflow-wrap:anywhere
+}
 .material-line:last-child{border-bottom:0}
-.material-line a{color:#147a72;text-decoration:underline;overflow-wrap:anywhere}
-.empty{color:var(--muted);font-size:13px;line-height:1.7}
+.material-line a{color:#27664d;text-decoration:underline;font-weight:bold}
+.material-line a:hover{color:#9b783b}
+.empty{color:var(--muted);font:13px/1.8 Arial,sans-serif}
 .admin-student-card{display:flex;flex-direction:column;gap:9px}
 .admin-student-card p{margin:0}
 .admin-student-card textarea{min-height:75px}
-footer{text-align:center;color:#8994a2;padding:25px;font-size:12px}
-hr{border:0;border-top:1px solid var(--line);margin:20px 0}
-@media(max-width:750px){.login-layout{grid-template-columns:1fr}.welcome{min-height:260px;padding:25px}.welcome h1{font-size:30px}.auth{padding:23px}.panel,.dashboard{padding:18px}}
+.admin-student-card select{margin-top:5px}
+hr{border:0;border-top:1px solid var(--line);margin:21px 0}
+footer{
+  text-align:center;color:#8b9388;
+  padding:25px 12px;font:11px Arial,sans-serif;
+  letter-spacing:.3px
+}
+[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}
+[dir="rtl"] .welcome h1,[dir="rtl"] h2,[dir="rtl"] h3{font-family:Tahoma,Arial,sans-serif}
+@media(max-width:760px){
+  main{margin:20px auto}
+  .login-layout{grid-template-columns:1fr}
+  .welcome{min-height:290px;padding:30px 25px}
+  .welcome h1{font-size:31px}
+  .auth{padding:25px 21px}
+  .dashboard{padding:19px}
+  .dash-top h1{font-size:23px}
+  .section-title{font-size:18px}
+}
 </style>
 </head>
+
 <body>
 <header>
-  <div class="brand">SIS UniPortal<small id="brandSubtitle">STUDENT LEARNING PORTAL</small></div>
+  <div class="brand-wrap">
+    <div class="brand-mark" aria-hidden="true">۞</div>
+    <div class="brand">
+      SIS UniPortal
+      <small id="brandSubtitle">ISLAMIC UNIVERSITY LEARNING PORTAL</small>
+    </div>
+  </div>
   <button class="lang" id="languageButton" type="button">العربية</button>
 </header>
 
 <main>
 <section id="accountView" class="panel login-layout">
   <div class="welcome">
-    <div id="welcomeKicker">LEARN • RESEARCH • GROW</div>
-    <h1 id="heroTitle">Your academic journey begins here</h1>
-    <p id="heroText">Your academic portal for courses, books, lessons and student information.</p>
+    <div class="kicker" id="welcomeKicker">LEARN • RESEARCH • GROW</div>
+    <h1 id="heroTitle">Knowledge is a journey. Begin yours here.</h1>
+    <p id="heroText">Your academic home for Islamic studies, courses, books, lessons and student information.</p>
+    <div class="welcome-ornament" aria-hidden="true">✦ ۞ ✦</div>
   </div>
 
   <div class="auth">
@@ -144,7 +354,12 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0}
   <div id="approvedStudents" class="grid"></div>
 
   <h2 class="section-title" id="manageTitle">Manage programme information</h2>
-  <p id="adminHelpText" class="empty">Select a programme and academic year. Add one course per line. For course details use: Course code | Course title | Credits | Semester.</p>
+  <p id="adminHelpText" class="empty">
+    Select a programme and academic year. Add one course per line.
+    Course format: Course code | Course title | Credits | Semester.
+    For books and lessons, use: Title | https://example.com/file.pdf.
+    Add workshops and class timings in the timetable section.
+  </p>
 
   <div class="admin-form">
     <div class="field">
@@ -205,7 +420,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyCrhQ9I832oDatw4pdz1SFNKnmv71oT_uc",
+ apiKey:"AIzaSyCrhQ9I832oDatw4pdz1SFNKnmV71oT_uc",
  authDomain:"student-portal-new-c8feb.firebaseapp.com",
  projectId:"student-portal-new-c8feb",
  storageBucket:"student-portal-new-c8feb.firebasestorage.app",
@@ -230,7 +445,7 @@ const programs=[
 const fields=[
  ["courses","Courses","المقررات الدراسية"],
  ["credits","Credit hours","الساعات المعتمدة"],
- ["timetable","Timetable and classes","الجدول الدراسي والمحاضرات"],
+ ["timetable","Timetable, classes and workshops","الجدول الدراسي والمحاضرات والورش"],
  ["books","Books and PDF links","الكتب وروابط PDF"],
  ["lessons","Lessons and study materials","الدروس والمواد التعليمية"],
  ["assignments","Assignment questions and deadlines","أسئلة الواجبات ومواعيد التسليم"],
@@ -260,7 +475,7 @@ const translations={
   studentTitle:"Student Dashboard",welcomeLabel:"Welcome to your portal",yearLabel:"Academic year",
   statusLabel:"Account status",attendanceLabel:"Attendance",
   academicTitle:"Learning materials and academic information",coursesTitle:"My Courses",
-  adminHelpText:"Select a programme and academic year. Add one course per line. For course details use: Course code | Course title | Credits | Semester.",
+  adminHelpText:"Select a programme and academic year. Add one course per line. Course format: Course code | Course title | Credits | Semester. For books and lessons, use: Title | https://example.com/file.pdf. Add workshops and class timings in the timetable section.",
   noCourses:"No courses have been added yet.",
   noInformation:"Not yet provided by the administrator.",
   noPending:"No pending students.",noApproved:"No approved students.",
@@ -299,7 +514,7 @@ const translations={
   studentTitle:"لوحة الطالب",welcomeLabel:"مرحباً بك في بوابتك",yearLabel:"السنة الدراسية",
   statusLabel:"حالة الحساب",attendanceLabel:"الحضور",
   academicTitle:"المواد التعليمية والمعلومات الأكاديمية",coursesTitle:"مقرراتي الدراسية",
-  adminHelpText:"اختر البرنامج والسنة الدراسية. أضف مقرراً واحداً في كل سطر. استخدم هذا التنسيق: رمز المقرر | اسم المقرر | الساعات | الفصل الدراسي.",
+  adminHelpText:"اختر البرنامج والسنة الدراسية. أضف مقرراً واحداً في كل سطر. تنسيق المقرر: الرمز | اسم المقرر | الساعات | الفصل. للكتب والدروس استخدم: العنوان | رابط PDF. أضف الورش ومواعيد المحاضرات في قسم الجدول الدراسي.",
   noCourses:"لم تتم إضافة مقررات بعد.",
   noInformation:"لم يضف المسؤول هذه المعلومات بعد.",
   noPending:"لا توجد طلبات معلقة.",noApproved:"لا يوجد طلاب مقبولون.",
@@ -398,12 +613,14 @@ function setLanguage(lang){
  ];
  ids.forEach(id=>{if($(id))$(id).textContent=tr(id)});
 
- $("heroTitle").textContent=lang==="ar"?"رحلتك العلمية تبدأ من هنا":"Your academic journey begins here";
+ $("heroTitle").textContent=lang==="ar"
+  ?"رحلتك العلمية تبدأ من هنا"
+  :"Knowledge is a journey. Begin yours here.";
  $("heroText").textContent=lang==="ar"
-  ?"بوابتك الأكاديمية للدورات والكتب والدروس والمعلومات الطلابية."
-  :"Your academic portal for courses, books, lessons and student information.";
+  ?"بوابتك الأكاديمية للدراسات الإسلامية والمقررات والكتب والدروس ومعلومات الطلاب."
+  :"Your academic home for Islamic studies, courses, books, lessons and student information.";
  $("welcomeKicker").textContent=lang==="ar"?"تعلّم • ابحث • تطور":"LEARN • RESEARCH • GROW";
- $("brandSubtitle").textContent=lang==="ar"?"بوابة التعلم الطلابية":"STUDENT LEARNING PORTAL";
+ $("brandSubtitle").textContent=lang==="ar"?"بوابة التعلم الجامعية":"ISLAMIC UNIVERSITY LEARNING PORTAL";
  $("adminKicker").textContent=lang==="ar"?"الإدارة":"ADMINISTRATION";
  $("studentKicker").textContent=lang==="ar"?"مساحة الطالب":"STUDENT SPACE";
  $("adminHelpText").textContent=tr("adminHelpText");
@@ -446,13 +663,10 @@ function addButton(parent,label,handler){
  parent.appendChild(b);
  return b;
 }
-function academicRef(course,year){
- return doc(db,"programAcademic",course+"_"+year);
-}
 function academicCollectionRef(course,year){
  return course==="phd-tafseer"
   ?doc(db,"academicYears",String(year))
-  :academicRef(course,String(year));
+  :doc(db,"programAcademic",course+"_"+year);
 }
 function safeHttpUrl(value){
  try{
